@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>澳门一日游 · 12月22日（周二）行程地图</title>
+<meta name="description" content="东莞松山湖万象汇往返澳门一日游：拱北口岸、大三巴、东望洋新街、永利发财树、美高梅、伦敦人/巴黎人/威尼斯人、官也街完整攻略与交互式地图。">
+<meta property="og:title" content="澳门一日游 · 12月22日（周二）行程地图">
+<meta property="og:description" content="07:55 万象汇出发 → 大三巴/东望洋新街/永利发财树/美高梅/路氹圣诞亮灯/官也街 → 20:20 返程，含高德导航与小红书机位直达。">
+<meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   Apple Design System Tokens
+   ═══════════════════════════════════════════ */
+:root {
+  --bg-primary:    #ffffff;
+  --bg-secondary:  #f5f5f7;
+  --bg-tertiary:   #fbfbfd;
+  --bg-grouped:    #f2f2f7;
+  --bg-elevated:   #ffffff;
+  --text-primary:   #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary:  #aeaeb2;
+  --accent:        #0071e3;
+  --accent-hover:  #0077ed;
+  --tint-red:    #ff3b30;
+  --tint-orange: #ff9500;
+  --tint-green:  #34c759;
+  --tint-blue:   #007aff;
+  --tint-purple: #af52de;
+  --tint-pink:   #ff2d55;
+  --amap:        #1677ff;
+  --xhs:         #ff2442;
+  --separator:  rgba(60, 60, 67, .12);
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:  0 4px 14px rgba(0,0,0,.08);
+  --shadow-lg:  0 8px 30px rgba(0,0,0,.12);
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+               "PingFang SC", "Helvetica Neue", "Arial", sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Map ── */
+#map { width: 100%; height: 38vh; min-height: 260px; position: sticky; top: 0; z-index: 100; }
+.locate-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+  border: .5px solid var(--separator); box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.locate-btn.active { color: #007aff; }
+@keyframes loc-pulse {
+  0%   { transform: scale(1); opacity: .55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.loc-pulse {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: rgba(0,122,255,.25);
+  animation: loc-pulse 1.6s ease-out infinite;
+}
+
+/* ── Tabs ── */
+.tabs {
+  display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: rgba(255,255,255,.88); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px); position: sticky; top: 38vh; z-index: 99;
+  border-bottom: .5px solid var(--separator); scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 7px 15px; border-radius: 980px; border: none;
+  background: var(--bg-grouped); color: var(--text-secondary);
+  font-size: 14px; font-weight: 500; cursor: pointer; transition: all .22s ease;
+  white-space: nowrap;
+}
+.tab:active { transform: scale(.96); }
+.tab.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* ── Main content ── */
+.content { max-width: 720px; margin: 0 auto; padding: 14px 16px calc(36px + var(--safe-bottom)); }
+
+/* ── Overview ── */
+.hero { text-align: center; padding: 20px 12px 16px; }
+.hero .eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+  background: rgba(0,113,227,.1); padding: 3px 10px; border-radius: 980px; margin-bottom: 8px;
+}
+.hero h1 { font-size: 27px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+.hero .subtitle { font-size: 15px; color: var(--text-secondary); margin-top: 6px; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.info-card { background: var(--bg-elevated); border-radius: var(--radius-lg); padding: 14px 15px; box-shadow: var(--shadow-sm); }
+.info-card .label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 5px; }
+.info-card .value { font-size: 15px; font-weight: 600; line-height: 1.38; color: var(--text-primary); }
+.info-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+/* ── Section headers ── */
+.section-head {
+  font-size: 13px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: .03em; padding: 18px 0 8px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+/* ── Day header ── */
+.day-head { padding: 12px 0 8px; }
+.day-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.day-head p { font-size: 14px; color: var(--text-secondary); margin-top: 3px; }
+
+/* ── Route bar ── */
+.route-bar {
+  background: var(--bg-elevated); border-radius: var(--radius-md); padding: 12px 14px;
+  margin-bottom: 14px; box-shadow: var(--shadow-sm); font-size: 13px;
+  color: var(--text-secondary); line-height: 1.75;
+}
+.route-bar strong { color: var(--text-primary); }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: ''; position: absolute; left: 7px; top: 20px; bottom: 20px;
+  width: 1.5px; background: var(--separator);
+}
+.tl-item { position: relative; margin-bottom: 12px; }
+.tl-dot {
+  position: absolute; left: -20px; top: 18px; width: 10px; height: 10px;
+  border-radius: 50%; z-index: 1; box-shadow: 0 0 0 3px var(--bg-secondary);
+}
+.tl-dot.food      { background: var(--tint-red); }
+.tl-dot.spot      { background: var(--tint-blue); }
+.tl-dot.hotel     { background: var(--tint-orange); }
+.tl-dot.drink     { background: var(--tint-purple); }
+.tl-dot.transport { background: var(--tint-green); }
+
+/* ── Card ── */
+.card {
+  background: var(--bg-elevated); border-radius: var(--radius-md);
+  padding: 15px 16px; box-shadow: var(--shadow-sm);
+  transition: box-shadow .22s ease; cursor: pointer;
+}
+.card:active { box-shadow: var(--shadow-md); }
+.card .time {
+  font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card .step-tag {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 980px;
+  background: rgba(0,113,227,.1); color: var(--accent);
+}
+.card .name {
+  font-size: 17px; font-weight: 700; margin: 4px 0 4px; letter-spacing: -0.015em;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.card .desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+/* Badge */
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+.badge.food      { background: rgba(255,59,48,.12);  color: var(--tint-red); }
+.badge.spot      { background: rgba(0,122,255,.12);  color: var(--tint-blue); }
+.badge.drink     { background: rgba(175,82,222,.12); color: var(--tint-purple); }
+.badge.transport { background: rgba(52,199,89,.14);  color: #1f8f3e; }
+
+/* Budget & Tips pills */
+.meta-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; background: var(--bg-grouped); border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--text-secondary); font-weight: 500;
+}
+.pill.highlight { background: rgba(255,149,0,.12); color: #c46b00; font-weight: 600; }
+
+/* Payment */
+.pays { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.pay { font-size: 11px; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
+.pay.ok  { background: rgba(52,199,89,.12);  color: #1e8e3e; }
+.pay.idk { background: rgba(255,149,0,.12);  color: #c46b00; }
+
+/* Links row */
+.links { display: flex; gap: 7px; margin-top: 11px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 7px 12px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+  text-decoration: none !important; transition: transform .15s, filter .15s;
+  line-height: 1.25;
+}
+.btn:active { transform: scale(.97); filter: brightness(.92); }
+.btn.amap   { background: var(--amap); color: #fff; }
+.btn.nav    { background: var(--bg-grouped); color: var(--text-primary); }
+.btn.xhs    { background: var(--xhs); color: #fff; }
+.btn.copy   { background: rgba(255,36,66,.1); color: var(--xhs); }
+.btn.imgbtn { background: rgba(0,113,227,.1); color: var(--accent); }
+
+/* Details */
+.details {
+  margin-top: 11px; padding-top: 10px;
+  border-top: .5px solid var(--separator);
+  font-size: 13px; color: var(--text-secondary); line-height: 1.65;
+}
+.details.closed { display: none; }
+.details strong { color: var(--text-primary); }
+
+/* ── HD Image Preview Card ── */
+.media-card {
+  margin-top: 10px; background: var(--bg-tertiary);
+  border: 1px solid var(--separator); border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.media-thumb-wrap {
+  position: relative; cursor: zoom-in; overflow: hidden;
+  background: #ececf1; display: flex; align-items: center; justify-content: center;
+}
+.media-thumb-wrap img {
+  width: 100%; max-height: 300px; object-fit: contain; display: block;
+  background: #f8f8fa;
+}
+.media-thumb-wrap.tall img { max-height: 400px; }
+.zoom-badge {
+  position: absolute; right: 10px; bottom: 10px;
+  background: rgba(29,29,31,.78); color: #fff; backdrop-filter: blur(8px);
+  font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 980px;
+  display: inline-flex; align-items: center; gap: 4px; pointer-events: none;
+}
+.media-caption {
+  padding: 9px 12px; font-size: 12px; color: var(--text-secondary);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-top: .5px solid var(--separator); background: #fff;
+}
+.media-caption strong { color: var(--text-primary); font-size: 13px; }
+.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .media-grid { grid-template-columns: 1fr; } }
+
+/* ── XHS Guide Box ── */
+.xhs-box {
+  margin-top: 10px; padding: 11px 12px; border-radius: var(--radius-sm);
+  background: rgba(255,36,66,.05); border: 1px solid rgba(255,36,66,.14);
+}
+.xhs-item { display: flex; flex-direction: column; gap: 6px; }
+.xhs-item + .xhs-item { margin-top: 10px; padding-top: 10px; border-top: .5px dashed rgba(255,36,66,.22); }
+.xhs-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.xhs-note { font-size: 12px; color: var(--text-secondary); }
+.xhs-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ── Bus 17 Diagram Card ── */
+.bus-diagram {
+  margin-top: 10px; padding: 12px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #f7fbff 0%, #f2f7ff 100%);
+  border: 1px solid rgba(0,113,227,.16);
+}
+.bus-steps {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-top: 6px;
+}
+.bus-node {
+  background: #fff; border: 1px solid rgba(0,113,227,.22);
+  padding: 5px 9px; border-radius: 8px; box-shadow: var(--shadow-sm);
+}
+.bus-arrow { color: var(--accent); font-weight: 700; }
+
+/* ── Overview day list ── */
+.day-list .card { margin-bottom: 8px; }
+.day-list .card .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+/* ── Payment summary ── */
+.pay-summary {
+  background: var(--bg-elevated); border-radius: var(--radius-md);
+  padding: 14px 16px; box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.75; margin-bottom: 10px;
+}
+.pay-summary h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+
+/* ── Legend ── */
+.legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 6px 0; font-size: 12px; color: var(--text-secondary); }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── Action Sheet ── */
+.as-overlay {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,.38); backdrop-filter: blur(3px);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .22s;
+}
+.as-overlay.show { opacity: 1; pointer-events: auto; }
+.as-sheet {
+  width: 100%; max-width: 440px; padding: 0 10px calc(22px + var(--safe-bottom));
+  transform: translateY(100%); transition: transform .28s cubic-bezier(.22,1,.36,1);
+}
+.as-overlay.show .as-sheet { transform: translateY(0); }
+.as-group {
+  background: rgba(255,255,255,.94); backdrop-filter: blur(20px);
+  border-radius: 14px; overflow: hidden; margin-bottom: 8px;
+}
+.as-header {
+  padding: 12px 16px; text-align: center; font-size: 12px; color: var(--text-secondary);
+  border-bottom: .5px solid rgba(0,0,0,.1);
+}
+.as-header strong { display: block; font-size: 14px; color: var(--text-primary); margin-bottom: 2px; }
+.as-group .as-item {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 15px; font-size: 16px; color: #007aff; font-weight: 500;
+  border: none; background: none; width: 100%; cursor: pointer;
+  text-decoration: none !important; -webkit-tap-highlight-color: transparent;
+}
+.as-group .as-item + .as-item { border-top: .5px solid rgba(0,0,0,.1); }
+.as-group .as-item:active { background: rgba(0,0,0,.06); }
+.as-cancel { font-weight: 600; color: var(--tint-red) !important; }
+
+/* ── HD Lightbox (Pinch / Wheel / Pan / 1:1 Original) ── */
+.lb-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(10,10,12,.95); backdrop-filter: blur(12px);
+  display: none; flex-direction: column;
+  user-select: none; -webkit-user-select: none;
+}
+.lb-overlay.show { display: flex; }
+.lb-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: calc(10px + var(--safe-top)) 14px 10px;
+  background: rgba(20,20,24,.82); border-bottom: 1px solid rgba(255,255,255,.12);
+  color: #fff; z-index: 2; flex-wrap: wrap;
+}
+.lb-title { font-size: 14px; font-weight: 600; color: #fff; }
+.lb-meta { font-size: 11px; color: rgba(255,255,255,.68); }
+.lb-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lb-btn {
+  background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.18);
+  padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none !important;
+}
+.lb-btn:hover { background: rgba(255,255,255,.24); }
+.lb-btn.close { background: rgba(255,59,48,.85); border-color: transparent; }
+.lb-stage {
+  flex: 1; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: none; cursor: grab;
+}
+.lb-stage.dragging { cursor: grabbing; }
+.lb-stage img {
+  max-width: none; max-height: none;
+  transform-origin: center center;
+  will-change: transform;
+  image-rendering: -webkit-optimize-contrast;
+  pointer-events: none;
+}
+.lb-hint {
+  position: fixed; bottom: calc(14px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,.68); color: rgba(255,255,255,.88);
+  font-size: 12px; padding: 6px 12px; border-radius: 980px; pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: calc(28px + var(--safe-bottom)); left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(29,29,31,.92); color: #fff; font-size: 13px; font-weight: 600;
+  padding: 10px 18px; border-radius: 980px; z-index: 10001;
+  opacity: 0; pointer-events: none; transition: all .25s ease;
+  box-shadow: var(--shadow-lg);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Leaflet overrides ── */
+.leaflet-popup-content-wrapper { border-radius: var(--radius-md) !important; box-shadow: var(--shadow-lg) !important; font-family: inherit !important; }
+.leaflet-popup-content { font-size: 13.5px !important; line-height: 1.55 !important; margin: 12px 14px !important; }
+.leaflet-popup-content a { color: var(--accent) !important; font-weight: 600; }
+.leaflet-control-zoom a { width: 34px !important; height: 34px !important; line-height: 34px !important; font-size: 16px !important; border-radius: 10px !important; background: rgba(255,255,255,.88) !important; border: .5px solid var(--separator) !important; color: var(--text-primary) !important; }
+.leaflet-control-zoom { border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow-md) !important; border: none !important; }
+.leaflet-control-attribution { font-size: 9px !important; opacity: .5; }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+<div class="tabs" id="tabs"></div>
+<div class="content" id="content"></div>
+
+<!-- HD Lightbox -->
+<div class="lb-overlay" id="lb-overlay" aria-hidden="true">
+  <div class="lb-bar">
+    <div>
+      <div class="lb-title" id="lb-title">高清原图</div>
+      <div class="lb-meta" id="lb-meta">双指缩放 / 滚轮缩放 / 拖拽移动</div>
+    </div>
+    <div class="lb-tools">
+      <button class="lb-btn" onclick="lbZoomBy(0.8)">－</button>
+      <button class="lb-btn" id="lb-pct" onclick="lbFit()">适配</button>
+      <button class="lb-btn" onclick="lbZoomBy(1.25)">＋</button>
+      <button class="lb-btn" onclick="lbOriginal()">1:1 原图</button>
+      <a class="lb-btn" id="lb-open" href="#" target="_blank" rel="noopener">新窗口原图</a>
+      <button class="lb-btn close" onclick="closeLB()">关闭</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="高清放大图" />
+  </div>
+  <div class="lb-hint">滚轮 / 双指可高清缩放 · 双击切换原图比例 · ESC 关闭</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  1. 澳门一日游核心数据（精准 WGS-84 坐标 + 精准高德/小红书链接）
+// ═══════════════════════════════════════════════════════════════
+
+const BASE_POINT = { name: '拱北口岸（拱北通大汽车站）', lat: 22.2186, lng: 113.5489 };
+
+const ALL_STOPS = [
+  {
+    id: 'depart',
+    zone: 'transit',
+    step: '出发',
+    name: '出发·莞 → 抵达·澳（万象汇广场公交站）',
+    lat: 22.9567, lng: 113.8952,
+    mapInclude: false, // 东莞距离澳门较远，主地图聚焦澳门半岛与氹仔，点击卡片可直接高德导航
+    type: 'transport',
+    time: '07:55 上车',
+    desc: '07:55 万象汇广场公交站（往松山湖方向）上车（07:00 东莞至珠海B线，¥19.8），直达珠海拱北口岸（拱北通大汽车站）。',
+    budget: '¥19.8（东莞至珠海B线）',
+    pay: { alipay: 1, wechat: 1 },
+    amapTargets: [
+      { label: '万象汇广场公交站（往松山湖方向）', name: '松山湖万象汇', lat: 22.9567, lng: 113.8952, mode: 'walk' },
+      { label: '拱北口岸（拱北通大汽车站）', name: '拱北口岸', lat: 22.2186, lng: 113.5489, mode: 'car' }
+    ],
+    images: [
+      { src: 'images/bus-outbound.jpg', title: '去程大巴班次 · 07:00 东莞至珠海B线（12.22 周二）', caption: '07:55 万象汇广场公交站（往松山湖方向）上车 → 拱北口岸（拱北通大汽车站）' }
+    ],
+    detail: '• 班次：07:00 东莞至珠海B线（12月22日 周二，¥19.8）\n• 上车点：07:55 万象汇广场公交站（往松山湖方向）\n• 终点站：拱北口岸（拱北通大汽车站）\n• 提示：建议提前 10 分钟到达候车，带好港澳通行证及有效签注。'
+  },
+  {
+    id: 'gongbei',
+    zone: 'peninsula',
+    step: '过关',
+    name: '拱北口岸过关入澳',
+    lat: 22.2186, lng: 113.5489,
+    mapInclude: true,
+    type: 'transport',
+    time: '约 09:30–10:00',
+    desc: '大巴终点下车 + 拱北口岸过关入澳（约需 20–30 分钟）。过关后可右转找【下层巴士总站】乘 17 路，或按发财车攻略 0 元接驳。',
+    budget: '过关约 20–30 分钟',
+    pay: { alipay: 1, wechat: 1 },
+    amapTargets: [
+      { label: '拱北口岸', name: '拱北口岸', lat: 22.2186, lng: 113.5489, mode: 'walk' }
+    ],
+    xhsLinks: [
+      {
+        label: '发财车路线（0元交通费攻略）',
+        note: '拱北口岸过关澳门(父母+娃，0元交通费)',
+        url: 'https://xhslink.com/o/APp9O6myo5x',
+        copyText: '拱北口岸过关澳门(父母+娃，0元交通费) 本人挑战带父... https://xhslink.com/o/APp9O6myo5x 这段文字复制好，打开【小红书】浏览笔记。'
+      }
+    ],
+    detail: '• 过关耗时：约 20–30 分钟，周二上午相对顺畅。\n• 澳门公交：6 MOP，支付宝搜【澳门巴士码】直接刷。\n• 发财车备选：点击上方小红书原帖查看 0 元发财车路线。'
+  },
+  {
+    id: 'stpauls',
+    zone: 'peninsula',
+    step: '01',
+    name: '01 大三巴牌坊',
+    lat: 22.1975, lng: 113.5406,
+    mapInclude: true,
+    type: 'spot',
+    time: '上午 · 第1站',
+    desc: '拱北口岸右转找【下层巴士总站】，乘坐【17路公交车】，到【新胜街】下车步行 4 分钟即达。打卡大三巴正面 + 优衣库斜坡机位。',
+    budget: '公交 6 MOP（支付宝搜【澳门巴士码】直接刷）',
+    pay: { alipay: 1, wechat: 1 },
+    amapTargets: [
+      { label: '大三巴牌坊', name: '大三巴牌坊', lat: 22.1975, lng: 113.5406, mode: 'bus' }
+    ],
+    bus17Guide: true,
+    xhsLinks: [
+      {
+        label: '打卡点：大三巴机位',
+        note: '🇲🇴A day in Macau 澳门好热🫠大三巴好好拍',
+        url: 'https://xhslink.com/o/4tqgTtevznV',
+        copyText: '🇲🇴A day in Macau 澳门好热🫠大三巴好好拍 https://xhslink.com/o/4tqgTtevznV 复制口令，打开【小红书】即可畅读全文。'
+      },
+      {
+        label: '打卡点：大三巴优衣库斜坡',
+        note: '为了这18张照片！我特意飞了一趟澳门！附机位',
+        url: 'https://xhslink.com/o/3bn0atry8c5',
+        copyText: '为了这18张照片！我特意飞了一趟澳门！附机位 hi，我... https://xhslink.com/o/3bn0atry8c5 先复制这段内容，再进入【小红书】即可阅读笔记。'
+      }
+    ],
+    detail: '• 交通：拱北口岸右转找【下层巴士总站】 → 乘坐【17路公交车】 → 【新胜街】下车步行 4 min。\n• 支付：澳门公交 6 MOP，支付宝搜索【澳门巴士码】直接扫码乘车。\n• 拍照机位：大三巴牌坊台阶 + 旁边优衣库斜坡经典机位（见上方小红书原帖）。'
+  },
+  {
+    id: 'guia',
+    zone: 'peninsula',
+    step: '02',
+    name: '02 东望洋新街',
+    lat: 22.1955, lng: 113.5465,
+    mapInclude: true,
+    type: 'spot',
+    time: '上午 · 第2站',
+    desc: '从大三巴步行约 900 米即达，经典老街与新葡京同框《国家地理》机位。导航至东望洋新街或美佳大厦。',
+    budget: '免费 · 步行约 900m',
+    amapTargets: [
+      { label: '东望洋新街', name: '东望洋新街', lat: 22.1955, lng: 113.5465, mode: 'walk' },
+      { label: '美佳大厦（核心机位）', name: '美佳大厦', lat: 22.1958, lng: 113.5469, mode: 'walk' }
+    ],
+    xhsLinks: [
+      {
+        label: '打卡点：东望洋新街机位',
+        note: '为了这18张照片！我特意飞了一趟澳门！附机位',
+        url: 'https://xhslink.com/o/3bn0atry8c5',
+        copyText: '为了这18张照片！我特意飞了一趟澳门！附机位 hi，我... https://xhslink.com/o/3bn0atry8c5 先复制这段内容，再进入【小红书】即可阅读笔记。'
+      }
+    ],
+    detail: '• 交通：大三巴步行约 900 米（约 12–15 分钟）。\n• 精准导航：上方提供【东望洋新街】与【美佳大厦】两个高德一键步行导航。\n• 拍摄提示：注意过往车辆，长焦拍新葡京建筑同框更有层次感。'
+  },
+  {
+    id: 'wynn',
+    zone: 'peninsula',
+    step: '03',
+    name: '03 澳门永利酒店（发财树）',
+    lat: 22.1897, lng: 113.5481,
+    mapInclude: true,
+    type: 'spot',
+    time: '中午 · 第3站',
+    desc: '从东望洋新街步行约 1000 米，高德导航至【星际娱乐场】不绕路，轻松直达永利澳门吉祥树（发财树）表演。',
+    budget: '免费观看 · 步行约 1000m',
+    amapTargets: [
+      { label: '星际娱乐场（推荐导航点）', name: '星际娱乐场', lat: 22.1897, lng: 113.5481, mode: 'walk' },
+      { label: '永利澳门', name: '永利澳门', lat: 22.1883, lng: 113.5458, mode: 'walk' }
+    ],
+    xhsLinks: [
+      {
+        label: '路线指引：30秒找到澳门发财树',
+        note: '30秒带你找到澳门发财树！不绕路！路痴友好',
+        url: 'https://xhslink.com/o/549lyQmb8I6',
+        copyText: '30秒带你找到澳门发财树！不绕路！路痴友好 📍永利发... https://xhslink.com/o/549lyQmb8I6 先复制文字，然后进入【小红书】查看笔记。'
+      }
+    ],
+    detail: '• 交通：步行，高德直接导航至【星际娱乐场】，按小红书 30 秒路线指引过街进永利，不绕路！\n• 提示：发财树整点有升起表演，提前几分钟到中庭占好视角。'
+  },
+  {
+    id: 'mgm',
+    zone: 'peninsula',
+    step: '04',
+    name: '04 澳门美高梅',
+    lat: 22.1858, lng: 113.5480,
+    mapInclude: true,
+    type: 'drink',
+    time: '下午 · 第4站',
+    desc: '从永利步行几分钟（约 400 米）即达。到饮品吧台找工作人员免费领奶茶 + 小吃，打卡圣诞树机位！随后可坐发财车前往氹仔（美狮美高梅）。',
+    budget: '免费奶茶 + 小吃 · 步行约 400m',
+    amapTargets: [
+      { label: '澳门美高梅', name: '澳门美高梅', lat: 22.1858, lng: 113.5480, mode: 'walk' }
+    ],
+    xhsLinks: [
+      {
+        label: '机位：澳门圣诞树打卡攻略',
+        note: '半天逛完澳门圣诞树🎄…（横琴过关攻略版）',
+        url: 'https://xhslink.com/o/9aHOKRrKUp1',
+        copyText: '半天逛完澳门圣诞树🎄…（横琴过关攻略版 想要打卡所... https://xhslink.com/o/9aHOKRrKUp1 先复制一下，打开【小红书】看看这篇好文！'
+      }
+    ],
+    detail: '• 交通：永利澳门步行约 400 米（几分钟即到）。\n• 福利：到饮品吧台找工作人员领免费奶茶 + 小吃。\n• 跨岛接驳：逛完可直接在澳门美高梅搭乘免费发财车前往氹仔【美狮美高梅】，开启路氹圣诞打卡线！'
+  },
+  {
+    id: 'cotai',
+    zone: 'taipa',
+    step: '05',
+    name: '05 伦敦人 + 巴黎人 + 威尼斯人',
+    lat: 22.1458, lng: 113.5653,
+    mapInclude: true,
+    type: 'spot',
+    time: '傍晚 · 第5站（18:00亮灯）',
+    desc: '连逛路氹三大地标不走回头路！必看：伦敦人天使灯（每晚 18:00 亮灯）、巴黎人倒挂圣诞树、威尼斯人运河与圣诞装饰。',
+    budget: '免费打卡 · 伦敦人→巴黎人 300m → 威尼斯人 300m',
+    amapTargets: [
+      { label: '澳门伦敦人（天使灯）', name: '澳门伦敦人', lat: 22.1458, lng: 113.5653, mode: 'walk' },
+      { label: '澳门巴黎人（倒挂圣诞树）', name: '澳门巴黎人', lat: 22.1437, lng: 113.5612, mode: 'walk' },
+      { label: '澳门威尼斯人', name: '澳门威尼斯人', lat: 22.1482, lng: 113.5609, mode: 'walk' }
+    ],
+    xhsLinks: [
+      {
+        label: '圣诞打卡路线（不走回头路）',
+        note: '澳门超全不走回头路圣诞打卡路线🎄已预制！',
+        url: 'https://xhslink.com/o/8E2OOnGmZu',
+        copyText: '澳门超全不走回头路圣诞打卡路线🎄已预制！ 全程大概8... https://xhslink.com/o/8E2OOnGmZu 先存好口令，再去【小红书】解锁这篇笔记~'
+      }
+    ],
+    detail: '• 伦敦人天使灯：每晚 18:00 亮灯，建议 17:45 左右到位拍蓝调 + 亮灯瞬间。\n• 巴黎人倒挂圣诞树：从伦敦人步行约 300 米直达。\n• 威尼斯人：从巴黎人室内连廊或室外步行约 300 米即达，拍完直接步行去官也街。'
+  },
+  {
+    id: 'guanye',
+    zone: 'taipa',
+    step: '06',
+    name: '06 官也街（亲吻墙）',
+    lat: 22.1530, lng: 113.5564,
+    mapInclude: true,
+    type: 'food',
+    time: '晚上 · 第6站',
+    desc: '从威尼斯人步行约 700 米到达官也街，导航至【官也街辉记海鲜】打卡亲吻墙 + 觅食买手信。',
+    budget: '步行约 700m · 美食手信',
+    pay: { alipay: 1, wechat: 1 },
+    amapTargets: [
+      { label: '官也街辉记海鲜（推荐导航点）', name: '辉记海鲜', lat: 22.1530, lng: 113.5564, mode: 'walk' },
+      { label: '官也街', name: '官也街', lat: 22.1535, lng: 113.5570, mode: 'walk' }
+    ],
+    detail: '• 交通：从威尼斯人西翼步行约 700 米（约 10 分钟），高德直接导航至【官也街辉记海鲜】。\n• 返程提示：逛完可步行约 900 米到银河酒店坐免费发财车返回关闸/拱北口岸，务必留足过关时间赶 20:20 返程大巴！'
+  },
+  {
+    id: 'return',
+    zone: 'taipa',
+    step: '返程',
+    name: '返程·澳 → 抵达·莞（20:20 拱北口岸上车）',
+    lat: 22.2186, lng: 113.5489,
+    mapInclude: false,
+    type: 'transport',
+    time: '20:20 准时发车',
+    desc: '20:20 拱北口岸（拱北通大客运站内乘车），乘坐【20:20 珠海至东莞B线】（¥19.8），直达松山湖万象汇（华为）。',
+    budget: '¥19.8（珠海至东莞B线）',
+    pay: { alipay: 1, wechat: 1 },
+    amapTargets: [
+      { label: '拱北通大客运站（上车点）', name: '拱北通大客运站', lat: 22.2186, lng: 113.5489, mode: 'car' },
+      { label: '松山湖万象汇（终点）', name: '松山湖万象汇', lat: 22.9567, lng: 113.8952, mode: 'car' }
+    ],
+    images: [
+      { src: 'images/bus-return.png', title: '返程大巴班次 · 20:20 珠海至东莞B线（12.22 周二）', caption: '20:20 拱北口岸（拱北通大客运站内乘车）→ 松山湖万象汇（华为）' }
+    ],
+    detail: '• 班次：20:20 珠海至东莞B线（12月22日 周二，¥19.8）\n• 上车点：20:20 拱北口岸（拱北通大客运站内乘车）\n• 下车点：松山湖万象汇（华为）\n• 时间倒推提醒：建议最晚 19:00 左右从官也街/银河出发返关闸，预留 40–50 分钟坐发财车 + 过关 + 走到通大客运站，稳妥不误车！'
+  }
+];
+
+// 额外地图点位（用于路氹三地标清晰标注）
+const EXTRA_COTAI_PINS = [
+  { name: '澳门巴黎人（倒挂圣诞树）', lat: 22.1437, lng: 113.5612, type: 'spot', desc: '05 路氹段 · 倒挂圣诞树打卡' },
+  { name: '澳门威尼斯人', lat: 22.1482, lng: 113.5609, type: 'spot', desc: '05 路氹段 · 室内运河，步行700m至官也街' }
+];
+
+const TABS = [
+  { id: 0, label: '总览 & 交通', color: '#0071e3' },
+  { id: 1, label: '完整行程 (01–06)', color: '#007aff' },
+  { id: 2, label: '半岛段 (01–04)', color: '#ff9500' },
+  { id: 3, label: '氹仔段 (05–06)', color: '#af52de' }
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  2. 精准高德导航 & 小红书直达工具函数
+// ═══════════════════════════════════════════════════════════════
+
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+// 高德官方通用 URI：coordinate=wgs84 与 Leaflet 坐标完全一致，callnative=1 手机端自动拉起高德 App，桌面端自动打开高德网页导航
+function amapUniversalNavUrl(name, lat, lng, mode = 'walk') {
+  return `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(name)}&mode=${mode}&policy=1&src=macau-trip&coordinate=wgs84&callnative=1`;
+}
+
+// 高德 App 原生 Scheme（dev=1 表示输入 WGS-84 坐标，高德自动转换无偏移；t: 0驾车 1公交 2步行）
+function amapAppSchemeUrl(name, lat, lng, mode = 'walk') {
+  const t = mode === 'car' ? 0 : mode === 'bus' ? 1 : 2;
+  if (IS_IOS) {
+    return `iosamap://path?sourceApplication=macau-trip&dlat=${lat}&dlon=${lng}&dname=${encodeURIComponent(name)}&dev=1&t=${t}`;
+  }
+  return `androidamap://route/plan/?sourceApplication=macau-trip&dlat=${lat}&dlon=${lng}&dname=${encodeURIComponent(name)}&dev=1&t=${t}`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(label || '已复制小红书口令，打开小红书即可直达');
+    }).catch(() => fallbackCopy(text, label));
+  } else {
+    fallbackCopy(text, label);
+  }
+}
+function fallbackCopy(text, label) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(label || '已复制小红书口令，打开小红书即可直达'); }
+  catch { showToast('请长按链接手动复制'); }
+  document.body.removeChild(ta);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  3. Leaflet 地图引擎
+// ═══════════════════════════════════════════════════════════════
+
+const map = L.map('map', {
+  center: [22.178, 113.552],
+  zoom: 13,
+  zoomControl: false,
+  attributionControl: true
+});
+L.control.zoom({ position: 'topright' }).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(map);
+
+const LocateControl = L.Control.extend({
+  options: { position: 'bottomright' },
+  onAdd() {
+    const btn = L.DomUtil.create('button', 'locate-btn');
+    btn.innerHTML = '📍';
+    btn.title = '定位我的位置';
+    L.DomEvent.disableClickPropagation(btn);
+    btn.addEventListener('click', () => {
+      btn.classList.add('active');
+      map.locate({ setView: true, maxZoom: 16 });
+    });
+    return btn;
+  }
+});
+new LocateControl().addTo(map);
+
+let locMarker, locCircle;
+map.on('locationfound', e => {
+  const r = e.accuracy / 2;
+  if (locMarker) { locMarker.setLatLng(e.latlng); locCircle.setLatLng(e.latlng).setRadius(r); }
+  else {
+    locMarker = L.marker(e.latlng, {
+      icon: L.divIcon({
+        className: '',
+        html: '<div style="width:14px;height:14px;border-radius:50%;background:#007aff;border:2.5px solid #fff;box-shadow:0 0 6px rgba(0,122,255,.5)"></div><div class="loc-pulse" style="position:absolute;top:0;left:0"></div>',
+        iconSize: [14,14], iconAnchor: [7,7]
+      }),
+      zIndexOffset: 2000
+    }).addTo(map);
+    locCircle = L.circle(e.latlng, { radius: r, color: '#007aff', fillColor: '#007aff', fillOpacity: .08, weight: 1 }).addTo(map);
+  }
+});
+map.on('locationerror', () => showToast('未能获取当前定位，请检查浏览器定位权限'));
+
+function markerIcon(color, label) {
+  return L.divIcon({
+    className: '',
+    html: `<div style="min-width:28px;height:28px;padding:0 6px;border-radius:980px;background:${color};color:#fff;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.22);white-space:nowrap">${label}</div>`,
+    iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -16]
+  });
+}
+
+let markers = [], polylines = [];
+function clearMap() {
+  markers.forEach(m => map.removeLayer(m));
+  polylines.forEach(p => map.removeLayer(p));
+  markers = []; polylines = [];
+}
+
+function getStopsForTab(tabId) {
+  if (tabId === 2) return ALL_STOPS.filter(s => s.zone === 'peninsula');
+  if (tabId === 3) return ALL_STOPS.filter(s => s.zone === 'taipa');
+  return ALL_STOPS;
+}
+
+function showMapForTab(tabId) {
+  clearMap();
+  const tab = TABS.find(t => t.id === tabId) || TABS[0];
+  const stops = getStopsForTab(tabId).filter(s => s.mapInclude);
+  const coords = [];
+
+  stops.forEach(s => {
+    const pinColor = s.zone === 'taipa' ? '#af52de' : s.type === 'transport' ? '#34c759' : s.type === 'drink' ? '#ff9500' : '#0071e3';
+    const primaryAmap = s.amapTargets && s.amapTargets[0] ? s.amapTargets[0] : { name: s.name, lat: s.lat, lng: s.lng, mode: 'walk' };
+    const amapUrl = amapUniversalNavUrl(primaryAmap.name, primaryAmap.lat, primaryAmap.lng, primaryAmap.mode);
+    const xhsHtml = s.xhsLinks && s.xhsLinks[0]
+      ? ` · <a href="${s.xhsLinks[0].url}" target="_blank" rel="noopener noreferrer" style="color:#ff2442 !important">📕 小红书</a>`
+      : '';
+    const m = L.marker([s.lat, s.lng], { icon: markerIcon(pinColor, s.step) }).addTo(map);
+    m.bindPopup(
+      `<b>${s.name}</b><br><span style="color:#6e6e73;font-size:12px">${s.time}</span><br>` +
+      `<a href="${amapUrl}" target="_blank" rel="noopener noreferrer">🧭 高德导航</a>${xhsHtml}`
+    );
+    markers.push(m);
+    coords.push([s.lat, s.lng]);
+  });
+
+  if (tabId === 0 || tabId === 1 || tabId === 3) {
+    EXTRA_COTAI_PINS.forEach(p => {
+      const amapUrl = amapUniversalNavUrl(p.name, p.lat, p.lng, 'walk');
+      const m = L.circleMarker([p.lat, p.lng], { radius: 6, fillColor: '#af52de', color: '#fff', weight: 2, fillOpacity: .95 }).addTo(map);
+      m.bindPopup(`<b>${p.name}</b><br><span style="color:#6e6e73;font-size:12px">${p.desc}</span><br><a href="${amapUrl}" target="_blank" rel="noopener noreferrer">🧭 高德导航</a>`);
+      markers.push(m);
+      if (tabId === 3) coords.push([p.lat, p.lng]);
+    });
+  }
+
+  if (coords.length > 1) {
+    const pl = L.polyline(coords, { color: tab.color, weight: 3, opacity: .6, dashArray: '7,6' }).addTo(map);
+    polylines.push(pl);
+  }
+  if (coords.length) {
+    map.fitBounds(coords, { padding: [36, 36], maxZoom: tabId === 3 ? 15 : 14 });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  4. 渲染卡片 & 总览页面
+// ═══════════════════════════════════════════════════════════════
+
+function payChips(pay) {
+  if (!pay) return '';
+  const labels = { alipay: '支付宝', wechat: '微信支付', cash: '现金 MOP' };
+  let h = '<div class="pays">';
+  for (const [k, label] of Object.entries(labels)) {
+    if (pay[k] !== undefined) h += `<span class="pay ${pay[k] === 1 ? 'ok' : 'idk'}">${label}</span>`;
+  }
+  return h + '</div>';
+}
+
+function renderImageBlock(img, tall = false) {
+  const safeSrc = img.src.replace(/'/g, "\\'");
+  const safeTitle = img.title.replace(/'/g, "\\'");
+  return `
+    <div class="media-card">
+      <div class="media-thumb-wrap ${tall ? 'tall' : ''}" onclick="event.stopPropagation();openLB('${safeSrc}','${safeTitle}')">
+        <img src="${img.src}" alt="${img.title}" loading="lazy" />
+        <span class="zoom-badge">🔍 点击高清放大</span>
+      </div>
+      <div class="media-caption">
+        <div><strong>${img.title}</strong>${img.caption ? `<div style="margin-top:2px">${img.caption}</div>` : ''}</div>
+        <button class="btn imgbtn" onclick="event.stopPropagation();openLB('${safeSrc}','${safeTitle}')">最高清查看</button>
+      </div>
+    </div>`;
+}
+
+function renderBus17Block() {
+  return `
+    <div class="bus-diagram" onclick="event.stopPropagation()">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <strong style="font-size:13px;color:var(--accent)">🚌 01 大三巴交通指示图（17路公交）</strong>
+        <button class="btn imgbtn" style="padding:4px 9px;font-size:12px" onclick="openLB('images/route-map.jpg','澳门一日游总路线图（高清原图）')">🔍 查看高清总路线图</button>
+      </div>
+      <div class="bus-steps">
+        <span class="bus-node">拱北口岸过关右转</span>
+        <span class="bus-arrow">→</span>
+        <span class="bus-node">下层巴士总站</span>
+        <span class="bus-arrow">→</span>
+        <span class="bus-node">乘 17 路公交 (6 MOP)</span>
+        <span class="bus-arrow">→</span>
+        <span class="bus-node">新胜街下车</span>
+        <span class="bus-arrow">→</span>
+        <span class="bus-node">步行 4 min 到大三巴</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:7px">
+        💳 支付宝搜 <strong>【澳门巴士码】</strong> 直接刷码乘车（6 MOP）
+      </div>
+    </div>`;
+}
+
+function renderXhsBlock(xhsLinks) {
+  if (!xhsLinks || !xhsLinks.length) return '';
+  return `<div class="xhs-box" onclick="event.stopPropagation()">
+    ${xhsLinks.map(item => `
+      <div class="xhs-item">
+        <div>
+          <div class="xhs-title">📕 ${item.label}</div>
+          <div class="xhs-note">${item.note}</div>
+        </div>
+        <div class="xhs-actions">
+          <a class="btn xhs" href="${item.url}" target="_blank" rel="noopener noreferrer">📕 直达小红书原帖</a>
+          <button class="btn copy" onclick="copyText('${item.copyText.replace(/'/g, "\\'")}')">📋 复制口令</button>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function locCard(loc) {
+  const bdgMap = {
+    food: '<span class="badge food">美食/手信</span>',
+    spot: '<span class="badge spot">打卡点</span>',
+    drink: '<span class="badge drink">免费奶茶</span>',
+    transport: '<span class="badge transport">交通/过关</span>'
+  };
+  const uid = `detail-${loc.id}`;
+  const amapBtns = (loc.amapTargets || []).map(t => {
+    const url = amapUniversalNavUrl(t.name, t.lat, t.lng, t.mode);
+    return `<a class="btn amap" href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🧭 高德：${t.label}</a>`;
+  }).join('');
+
+  const primaryT = (loc.amapTargets && loc.amapTargets[0]) || { name: loc.name, lat: loc.lat, lng: loc.lng, mode: 'walk' };
+  const moreMapBtn = `<button class="btn nav" onclick="event.stopPropagation();openAS('${primaryT.name.replace(/'/g,"\\'")}',${primaryT.lat},${primaryT.lng},'${primaryT.mode}')">📍 更多地图</button>`;
+
+  const imagesHtml = (loc.images || []).map(img => renderImageBlock(img)).join('');
+  const busHtml = loc.bus17Guide ? renderBus17Block() : '';
+  const xhsHtml = renderXhsBlock(loc.xhsLinks);
+
+  return `
+    <div class="tl-item">
+      <div class="tl-dot ${loc.type}"></div>
+      <div class="card" onclick="if(!event.target.closest('.btn,.links,.media-card,.xhs-box,.bus-diagram')){focusLoc('${loc.id}');toggle('${uid}')}">
+        <div class="time">
+          <span>${loc.time}</span>
+          <span class="step-tag">${loc.step}</span>
+        </div>
+        <div class="name">${bdgMap[loc.type] || ''} ${loc.name}</div>
+        <div class="desc">${loc.desc}</div>
+        ${loc.budget ? `<div class="meta-pills"><span class="pill highlight">${loc.budget}</span></div>` : ''}
+        ${payChips(loc.pay)}
+        <div class="links">${amapBtns}${moreMapBtn}</div>
+        ${busHtml}
+        ${xhsHtml}
+        ${imagesHtml}
+        ${loc.detail ? `<div class="details" id="${uid}">${loc.detail.replace(/\n/g, '<br>')}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function overviewContent() {
+  return `
+    <div class="hero">
+      <div class="eyebrow">12月22日（周二）· 东莞松山湖 ⇄ 澳门</div>
+      <h1>澳门一日游攻略地图</h1>
+      <p class="subtitle">半岛经典机位 + 美高梅免费奶茶 + 路氹圣诞亮灯 + 官也街</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="label">出发 · 莞 → 澳</div>
+        <div class="value">07:55 万象汇广场</div>
+        <div class="sub">往松山湖方向 · 东莞至珠海B线 ¥19.8</div>
+      </div>
+      <div class="info-card">
+        <div class="label">返程 · 澳 → 莞</div>
+        <div class="value">20:20 拱北口岸</div>
+        <div class="sub">通大客运站内 · 直达松山湖万象汇 ¥19.8</div>
+      </div>
+      <div class="info-card">
+        <div class="label">过关耗时</div>
+        <div class="value">拱北口岸 20–30 分钟</div>
+        <div class="sub">大巴终点下车步行过关</div>
+      </div>
+      <div class="info-card">
+        <div class="label">澳门公交</div>
+        <div class="value">6 MOP · 支付宝直刷</div>
+        <div class="sub">支付宝搜【澳门巴士码】</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>🗺️ 交通攻略 · 总路线（点开最高清）</span></div>
+    ${renderImageBlock({
+      src: 'images/route-map.jpg',
+      title: '澳门一日游总路线图（最高清原图）',
+      caption: '拱北口岸 → 大三巴 → 东望洋新街 → 永利澳门 → 澳门美高梅 → 发财车跨岛 → 伦敦人/巴黎人/威尼斯人 → 官也街 → 返拱北口岸'
+    }, true)}
+
+    <div class="xhs-box">
+      <div class="xhs-item">
+        <div>
+          <div class="xhs-title">🚌 发财车路线（0元交通费攻略）</div>
+          <div class="xhs-note">拱北口岸过关澳门(父母+娃，0元交通费)</div>
+        </div>
+        <div class="xhs-actions">
+          <a class="btn xhs" href="https://xhslink.com/o/APp9O6myo5x" target="_blank" rel="noopener noreferrer">📕 直达小红书原帖</a>
+          <button class="btn copy" onclick="copyText('拱北口岸过关澳门(父母+娃，0元交通费) 本人挑战带父... https://xhslink.com/o/APp9O6myo5x 这段文字复制好，打开【小红书】浏览笔记。')">📋 复制口令</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>🚌 往返大巴班次原图（点击高清放大）</span></div>
+    <div class="media-grid">
+      ${renderImageBlock({
+        src: 'images/bus-outbound.jpg',
+        title: '去程：07:00 东莞至珠海B线',
+        caption: '07:55 万象汇广场公交站上车'
+      })}
+      ${renderImageBlock({
+        src: 'images/bus-return.png',
+        title: '返程：20:20 珠海至东莞B线',
+        caption: '20:20 拱北通大客运站内乘车'
+      })}
+    </div>
+
+    <div class="section-head"><span>📍 快速进入分段行程</span></div>
+    <div class="day-list">
+      <div class="card" onclick="go(1)">
+        <div class="name"><span class="dot" style="background:#007aff"></span>完整行程时间轴（出发 → 01–06 → 返程）</div>
+        <div class="desc">按时间顺序查看全部 6 大打卡点、精准高德导航与全部小红书机位原帖</div>
+      </div>
+      <div class="card" onclick="go(2)">
+        <div class="name"><span class="dot" style="background:#ff9500"></span>上午/中午 · 澳门半岛段（01–04）</div>
+        <div class="desc">拱北口岸 → 01大三巴 → 02东望洋新街 → 03永利发财树 → 04澳门美高梅</div>
+      </div>
+      <div class="card" onclick="go(3)">
+        <div class="name"><span class="dot" style="background:#af52de"></span>傍晚/晚上 · 氹仔路氹段（05–06）</div>
+        <div class="desc">05伦敦人(18:00天使灯)+巴黎人+威尼斯人 → 06官也街(亲吻墙) → 20:20返程</div>
+      </div>
+    </div>
+
+    <div class="section-head"><span>💡 行前提醒</span></div>
+    <div class="pay-summary">
+      <h4>必备清单 & 关键时间点</h4>
+      • <strong>证件与网络</strong>：港澳通行证 + 有效澳门签注，提前买好境外流量包。<br>
+      • <strong>公交扫码</strong>：支付宝搜索 <strong>【澳门巴士码】</strong> 提前开通，单程 6 MOP。<br>
+      • <strong>18:00 亮灯</strong>：伦敦人天使灯每晚 18:00 亮灯，建议 17:45 抵达。<br>
+      • <strong>20:20 返程</strong>：建议 19:00 左右离开官也街返拱北口岸，留足发财车 + 过关时间。
+    </div>
+
+    <div class="section-head"><span>图例</span></div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--tint-green)"></div>交通/过关</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--tint-blue)"></div>景点打卡</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--tint-purple)"></div>饮品/奶茶</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--tint-red)"></div>美食/手信</div>
+    </div>
+  `;
+}
+
+function renderItinerary(tabId) {
+  const stops = getStopsForTab(tabId);
+  const titles = {
+    1: { h: '完整行程 · 12月22日（周二）', p: '07:55 万象汇出发 → 拱北过关 → 01–06 打卡 → 20:20 拱北返程', route: '<strong>总路线：</strong>万象汇(07:55) → 拱北口岸 → 17路公交 → 01大三巴 → 步行900m → 02东望洋新街 → 步行1000m → 03永利发财树 → 步行400m → 04澳门美高梅 → 发财车跨岛 → 05伦敦人/巴黎人/威尼斯人 → 步行700m → 06官也街 → 拱北口岸(20:20)' },
+    2: { h: '澳门半岛段（01–04）', p: '拱北口岸 → 大三巴 → 东望洋新街 → 永利发财树 → 澳门美高梅', route: '<strong>半岛步行串联：</strong>17路公交至新胜街 → 大三巴 → 900m 东望洋新街 → 1000m 星际娱乐场/永利 → 400m 澳门美高梅（领奶茶后坐发财车去氹仔）' },
+    3: { h: '路氹 & 官也街段（05–06 + 返程）', p: '伦敦人天使灯(18:00) → 巴黎人倒挂圣诞树 → 威尼斯人 → 官也街 → 20:20返程', route: '<strong>路氹不走回头路：</strong>伦敦人(18:00亮灯) → 300m 巴黎人 → 300m 威尼斯人 → 700m 官也街辉记海鲜 → 银河发财车返拱北口岸(20:20大巴)' }
+  };
+  const info = titles[tabId];
+  return `
+    <div class="day-head"><h2>${info.h}</h2><p>${info.p}</p></div>
+    <div class="route-bar">${info.route}</div>
+    <div class="timeline">${stops.map(s => locCard(s)).join('')}</div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  5. Tab 切换与交互
+// ═══════════════════════════════════════════════════════════════
+
+const tabsEl = document.getElementById('tabs');
+const contentEl = document.getElementById('content');
+
+TABS.forEach(t => {
+  const btn = document.createElement('button');
+  btn.className = 'tab' + (t.id === 0 ? ' active' : '');
+  btn.dataset.tab = t.id;
+  btn.textContent = t.label;
+  tabsEl.appendChild(btn);
+});
+
+function go(tabId) {
+  tabsEl.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', +b.dataset.tab === tabId));
+  contentEl.innerHTML = tabId === 0 ? overviewContent() : renderItinerary(tabId);
+  showMapForTab(tabId);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const activeBtn = tabsEl.querySelector(`[data-tab="${tabId}"]`);
+  if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function toggle(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('closed');
+}
+
+function focusLoc(id) {
+  const loc = ALL_STOPS.find(s => s.id === id);
+  if (loc && loc.mapInclude) {
+    map.setView([loc.lat, loc.lng], 16, { animate: true });
+  }
+}
+
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (b) go(+b.dataset.tab);
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  6. 更多地图 Action Sheet（高德 App 原生 / 高德网页 / Apple / Google）
+// ═══════════════════════════════════════════════════════════════
+
+const asOverlay = document.createElement('div');
+asOverlay.className = 'as-overlay';
+asOverlay.innerHTML = `<div class="as-sheet">
+  <div class="as-group" id="as-opts"></div>
+  <div class="as-group"><button class="as-item as-cancel" onclick="closeAS()">取消</button></div>
+</div>`;
+document.body.appendChild(asOverlay);
+asOverlay.addEventListener('click', e => { if (e.target === asOverlay) closeAS(); });
+
+function openAS(name, lat, lng, mode = 'walk') {
+  const encName = encodeURIComponent(name);
+  const amapUni = amapUniversalNavUrl(name, lat, lng, mode);
+  const amapApp = amapAppSchemeUrl(name, lat, lng, mode);
+  const appleUrl = `https://maps.apple.com/?daddr=${lat},${lng}&q=${encName}`;
+  const googleUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=${mode === 'car' ? 'driving' : mode === 'bus' ? 'transit' : 'walking'}`;
+
+  document.getElementById('as-opts').innerHTML = `
+    <div class="as-header"><strong>${name}</strong>WGS-84 坐标：${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
+    <a class="as-item" href="${amapUni}" target="_blank" rel="noopener noreferrer" onclick="closeAS()">🧭 高德地图导航（自动唤起 App）</a>
+    ${IS_MOBILE ? `<a class="as-item" href="${amapApp}" onclick="closeAS()">📱 高德 App 协议直连</a>` : ''}
+    <a class="as-item" href="${appleUrl}" target="_blank" rel="noopener noreferrer" onclick="closeAS()">🍎 Apple 地图</a>
+    <a class="as-item" href="${googleUrl}" target="_blank" rel="noopener noreferrer" onclick="closeAS()">🗺️ Google Maps</a>
+  `;
+  asOverlay.classList.add('show');
+}
+function closeAS() { asOverlay.classList.remove('show'); }
+
+// ═══════════════════════════════════════════════════════════════
+//  7. 高清图片灯箱（无损原图 + 双指/滚轮缩放 + 拖拽 + 1:1 原始像素）
+// ═══════════════════════════════════════════════════════════════
+
+const lbOverlay = document.getElementById('lb-overlay');
+const lbStage = document.getElementById('lb-stage');
+const lbImg = document.getElementById('lb-img');
+const lbTitle = document.getElementById('lb-title');
+const lbMeta = document.getElementById('lb-meta');
+const lbPct = document.getElementById('lb-pct');
+const lbOpen = document.getElementById('lb-open');
+
+let lbState = { scale: 1, fitScale: 1, tx: 0, ty: 0, dragging: false, sx: 0, sy: 0, stx: 0, sty: 0, pinchDist: 0, pinchScale: 1, lastTap: 0 };
+
+function lbApply() {
+  lbImg.style.transform = `translate3d(${lbState.tx}px, ${lbState.ty}px, 0) scale(${lbState.scale})`;
+  lbPct.textContent = Math.round(lbState.scale * 100) + '%';
+}
+
+function lbFit() {
+  if (!lbImg.naturalWidth) return;
+  const rect = lbStage.getBoundingClientRect();
+  const s = Math.min((rect.width - 24) / lbImg.naturalWidth, (rect.height - 24) / lbImg.naturalHeight, 1);
+  lbState.fitScale = s;
+  lbState.scale = s;
+  lbState.tx = 0;
+  lbState.ty = 0;
+  lbApply();
+}
+
+function lbOriginal() {
+  lbState.scale = 1;
+  lbState.tx = 0;
+  lbState.ty = 0;
+  lbApply();
+}
+
+function lbZoomBy(factor) {
+  lbState.scale = Math.min(Math.max(lbState.scale * factor, 0.2), 6);
+  lbApply();
+}
+
+function openLB(src, title) {
+  lbTitle.textContent = title || '高清原图';
+  lbMeta.textContent = '加载原图中…';
+  lbOpen.href = src;
+  lbImg.onload = () => {
+    lbMeta.textContent = `原始分辨率 ${lbImg.naturalWidth} × ${lbImg.naturalHeight} px · 无压缩原图`;
+    lbFit();
+  };
+  lbImg.src = src;
+  lbOverlay.classList.add('show');
+  lbOverlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLB() {
+  lbOverlay.classList.remove('show');
+  lbOverlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+// Mouse wheel zoom
+lbStage.addEventListener('wheel', e => {
+  e.preventDefault();
+  lbZoomBy(e.deltaY < 0 ? 1.15 : 0.87);
+}, { passive: false });
+
+// Mouse drag pan
+lbStage.addEventListener('mousedown', e => {
+  lbState.dragging = true;
+  lbState.sx = e.clientX; lbState.sy = e.clientY;
+  lbState.stx = lbState.tx; lbState.sty = lbState.ty;
+  lbStage.classList.add('dragging');
+});
+window.addEventListener('mousemove', e => {
+  if (!lbState.dragging) return;
+  lbState.tx = lbState.stx + (e.clientX - lbState.sx);
+  lbState.ty = lbState.sty + (e.clientY - lbState.sy);
+  lbApply();
+});
+window.addEventListener('mouseup', () => {
+  lbState.dragging = false;
+  lbStage.classList.remove('dragging');
+});
+
+// Double click toggle fit <-> 1:1 / 2x
+lbStage.addEventListener('dblclick', () => {
+  if (Math.abs(lbState.scale - lbState.fitScale) < 0.05) {
+    lbState.scale = Math.max(1, lbState.fitScale * 2);
+  } else {
+    lbFit();
+  }
+  lbApply();
+});
+
+// Touch pinch-to-zoom & pan
+lbStage.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    const now = Date.now();
+    if (now - lbState.lastTap < 280) {
+      if (Math.abs(lbState.scale - lbState.fitScale) < 0.05) lbState.scale = Math.max(1, lbState.fitScale * 2);
+      else lbFit();
+      lbApply();
+      lbState.lastTap = 0;
+      return;
+    }
+    lbState.lastTap = now;
+    lbState.dragging = true;
+    lbState.sx = e.touches[0].clientX; lbState.sy = e.touches[0].clientY;
+    lbState.stx = lbState.tx; lbState.sty = lbState.ty;
+  } else if (e.touches.length === 2) {
+    lbState.dragging = false;
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    lbState.pinchDist = Math.hypot(dx, dy);
+    lbState.pinchScale = lbState.scale;
+  }
+}, { passive: true });
+
+lbStage.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (e.touches.length === 1 && lbState.dragging) {
+    lbState.tx = lbState.stx + (e.touches[0].clientX - lbState.sx);
+    lbState.ty = lbState.sty + (e.touches[0].clientY - lbState.sy);
+    lbApply();
+  } else if (e.touches.length === 2 && lbState.pinchDist > 0) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const dist = Math.hypot(dx, dy);
+    lbState.scale = Math.min(Math.max(lbState.pinchScale * (dist / lbState.pinchDist), 0.2), 6);
+    lbApply();
+  }
+}, { passive: false });
+
+lbStage.addEventListener('touchend', () => { lbState.dragging = false; lbState.pinchDist = 0; });
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && lbOverlay.classList.contains('show')) closeLB(); });
+window.addEventListener('resize', () => { if (lbOverlay.classList.contains('show')) lbFit(); });
+
+// 初始渲染
+go(0);
+</script>
+</body>
+</html>
