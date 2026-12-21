@@ -239,6 +239,12 @@
             btnText: '小红书攻略',
             url: 'https://xhslink.com/o/8E2OOnGmZu',
             copyText: '澳门超全不走回头路圣诞打卡路线 https://xhslink.com/o/8E2OOnGmZu 复制口令打开【小红书】查看路线'
+          },
+          {
+            label: '巴黎人必拍机位',
+            btnText: '小红书攻略',
+            url: 'https://xhslink.com/o/5C5ZzWe2XFC',
+            copyText: '巴黎人必拍机位大测评 https://xhslink.com/o/5C5ZzWe2XFC 复制口令打开【小红书】查看笔记'
           }
         ]
       }
