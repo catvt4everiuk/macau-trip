@@ -219,6 +219,29 @@
       '....y....',
       '....w....'
     ],
+    pxStarGold: [
+      '...y...',
+      '..ywy..',
+      'yywwwyy',
+      '.ywywy.',
+      '..ywy..',
+      '.y...y.'
+    ],
+    pxStarRed: [
+      '...r...',
+      '..rwr..',
+      'rrwwwrr',
+      '.rprpr.',
+      '..rpr..',
+      '.r...r.'
+    ],
+    pxStarWhite: [
+      '...w...',
+      '...w...',
+      '.wwwww.',
+      '...w...',
+      '...w...'
+    ],
     snowflake: [
       '....a....',
       '.a..w..a.',
@@ -263,6 +286,7 @@
     let rafId = null;
     let running = true;
     const flakes = [];
+    const twinkles = [];
 
     function resize() {
       const w = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || window.innerWidth || 390;
@@ -286,12 +310,54 @@
       });
     }
 
+    // Add slowly twinkling golden & white pixel stars across the winter night sky
+    const starCount = Math.max(16, Math.round(count * 0.36));
+    for (let i = 0; i < starCount; i++) {
+      twinkles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        gold: i % 3 !== 0,
+        speed: 0.022 + Math.random() * 0.028,
+        phase: Math.random() * Math.PI * 2,
+        big: i % 4 === 0
+      });
+    }
+
     let frame = 0;
     function tick() {
       if (!running) return;
       frame++;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      // 1. Twinkling golden/white pixel stars
+      for (let i = 0; i < twinkles.length; i++) {
+        const s = twinkles[i];
+        const pulse = 0.5 + 0.5 * Math.sin(frame * s.speed + s.phase);
+        if (pulse < 0.22) continue;
+        const sx = Math.round(s.x);
+        const sy = Math.round(s.y);
+        const alpha = (pulse * 0.92).toFixed(2);
+        ctx.fillStyle = s.gold ? `rgba(255, 224, 118, ${alpha})` : `rgba(255, 250, 238, ${alpha})`;
+        ctx.fillRect(sx, sy, 1, 1);
+        if (pulse > 0.58) {
+          ctx.fillStyle = s.gold ? `rgba(255, 206, 92, ${(pulse * 0.65).toFixed(2)})` : `rgba(218, 240, 255, ${(pulse * 0.65).toFixed(2)})`;
+          ctx.fillRect(sx - 1, sy, 1, 1);
+          ctx.fillRect(sx + 1, sy, 1, 1);
+          ctx.fillRect(sx, sy - 1, 1, 1);
+          ctx.fillRect(sx, sy + 1, 1, 1);
+        }
+        if (s.big && pulse > 0.84) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(sx, sy, 1, 1);
+          ctx.fillStyle = s.gold ? 'rgba(255, 230, 140, 0.52)' : 'rgba(255, 255, 255, 0.52)';
+          ctx.fillRect(sx - 2, sy, 1, 1);
+          ctx.fillRect(sx + 2, sy, 1, 1);
+          ctx.fillRect(sx, sy - 2, 1, 1);
+          ctx.fillRect(sx, sy + 2, 1, 1);
+        }
+      }
+
+      // 2. Layered snowfall
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.y += f.vy;
@@ -331,42 +397,54 @@
     };
   }
 
-  function initStarlightClickEffect() {
-    const pool = [
-      { src: getSprite('sparkle', 2), w: 11, h: 11 },
-      { src: getSprite('snowflake', 2), w: 11, h: 11 },
-      { src: getSprite('icStarGold', 2), w: 11, h: 11 }
-    ];
+  let festivePool = null;
+  function getFestivePool() {
+    if (!festivePool) {
+      festivePool = [
+        { src: getSprite('pxStarGold', 2), w: 12, h: 11 },
+        { src: getSprite('pxStarRed', 2), w: 11, h: 10 },
+        { src: getSprite('pxStarWhite', 2), w: 9, h: 9 },
+        { src: getSprite('sparkle', 2), w: 12, h: 12 }
+      ];
+    }
+    return festivePool;
+  }
 
+  function burstFestiveStars(clientX, clientY, count = 5, ring = false) {
+    if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+    const pool = getFestivePool();
+    for (let i = 0; i < count; i++) {
+      const pick = pool[ring ? (i % pool.length) : Math.floor(Math.random() * pool.length)];
+      const img = document.createElement('img');
+      img.src = pick.src;
+      img.className = 'xmas-click-particle';
+      img.width = pick.w;
+      img.height = pick.h;
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+
+      const angle = (Math.PI * 2 * i) / count + (ring ? 0 : (Math.random() - 0.5) * 0.45);
+      const speed = ring ? (24 + Math.random() * 18) : (18 + Math.random() * 28);
+      img.style.left = (clientX - pick.w / 2) + 'px';
+      img.style.top = (clientY - pick.h / 2) + 'px';
+      img.style.setProperty('--dx', (Math.cos(angle) * speed).toFixed(1) + 'px');
+      img.style.setProperty('--dy', (Math.sin(angle) * speed - (ring ? 10 : 15)).toFixed(1) + 'px');
+      img.style.setProperty('--fall', (22 + Math.random() * 26).toFixed(1) + 'px');
+      img.style.setProperty('--rot', ((Math.random() - 0.5) * 28).toFixed(1) + 'deg');
+
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 860);
+    }
+  }
+
+  function initStarlightClickEffect() {
     let lastBurst = 0;
     document.addEventListener('pointerdown', (e) => {
       if (typeof e.clientX !== 'number' || typeof e.clientY !== 'number') return;
       const now = Date.now();
-      if (now - lastBurst < 80) return;
+      if (now - lastBurst < 75) return;
       lastBurst = now;
-
-      for (let i = 0; i < 5; i++) {
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        const img = document.createElement('img');
-        img.src = pick.src;
-        img.className = 'xmas-click-particle';
-        img.width = pick.w;
-        img.height = pick.h;
-        img.alt = '';
-        img.setAttribute('aria-hidden', 'true');
-
-        const angle = (Math.PI * 2 * i) / 5 + (Math.random() - 0.5) * 0.45;
-        const speed = 18 + Math.random() * 30;
-        img.style.left = (e.clientX - pick.w / 2) + 'px';
-        img.style.top = (e.clientY - pick.h / 2) + 'px';
-        img.style.setProperty('--dx', (Math.cos(angle) * speed).toFixed(1) + 'px');
-        img.style.setProperty('--dy', (Math.sin(angle) * speed - 15).toFixed(1) + 'px');
-        img.style.setProperty('--fall', (26 + Math.random() * 28).toFixed(1) + 'px');
-        img.style.setProperty('--rot', ((Math.random() - 0.5) * 24).toFixed(1) + 'deg');
-
-        document.body.appendChild(img);
-        setTimeout(() => img.remove(), 800);
-      }
+      burstFestiveStars(e.clientX, e.clientY, 4 + (Math.random() > 0.45 ? 1 : 0), false);
     }, { passive: true });
   }
 
@@ -412,6 +490,7 @@
   global.PixelArt = {
     getSprite,
     startPixelSnow,
+    burstFestiveStars,
     initStarlightClickEffect,
     sfx: PixelSFX,
     imgTag(name, scale = 2, cls = null, sizeW = null) {

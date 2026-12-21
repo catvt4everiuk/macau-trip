@@ -69,13 +69,18 @@ body {
   line-height: 1.62;
   background-color: var(--night-deep);
   background-image:
-    radial-gradient(2px 2px at 14% 12%, rgba(255, 245, 200, 0.72), transparent),
-    radial-gradient(2px 2px at 84% 16%, rgba(190, 232, 255, 0.65), transparent),
-    radial-gradient(2px 2px at 36% 29%, rgba(255, 255, 255, 0.55), transparent),
-    radial-gradient(2px 2px at 68% 44%, rgba(255, 230, 175, 0.55), transparent),
-    radial-gradient(2px 2px at 20% 68%, rgba(190, 232, 255, 0.52), transparent),
-    radial-gradient(2px 2px at 88% 76%, rgba(255, 255, 255, 0.5), transparent),
-    linear-gradient(180deg, #10203a 0%, #193156 48%, #142847 82%, #0d1a30 100%);
+    /* Warm cozy holiday hearth & mulled-wine radial glows behind wooden frames */
+    radial-gradient(ellipse 88% 36% at 50% 10%, rgba(245, 168, 78, 0.22) 0%, rgba(168, 44, 68, 0.14) 44%, transparent 78%),
+    radial-gradient(ellipse 92% 42% at 50% 52%, rgba(164, 42, 68, 0.20) 0%, rgba(244, 174, 82, 0.10) 48%, transparent 80%),
+    radial-gradient(ellipse 90% 38% at 50% 92%, rgba(245, 176, 86, 0.22) 0%, rgba(154, 40, 62, 0.16) 46%, transparent 78%),
+    /* Crisp twinkling background star points */
+    radial-gradient(2px 2px at 14% 12%, rgba(255, 245, 200, 0.8), transparent),
+    radial-gradient(2px 2px at 84% 16%, rgba(190, 232, 255, 0.72), transparent),
+    radial-gradient(2px 2px at 36% 29%, rgba(255, 232, 168, 0.7), transparent),
+    radial-gradient(2px 2px at 68% 44%, rgba(255, 230, 175, 0.65), transparent),
+    radial-gradient(2px 2px at 20% 68%, rgba(190, 232, 255, 0.62), transparent),
+    radial-gradient(2px 2px at 88% 76%, rgba(255, 240, 185, 0.65), transparent),
+    linear-gradient(180deg, #132242 0%, #1c2e54 36%, #1f2b4c 68%, #15213c 100%);
   background-attachment: fixed;
   /* Crisp smooth antialiasing for rounded Chinese sans-serif */
   -webkit-font-smoothing: antialiased;
@@ -134,7 +139,56 @@ button, a {
   background: linear-gradient(180deg, var(--parchment-hi) 0%, var(--parchment) 14%, var(--parchment) 88%, var(--parchment-deep) 100%);
   background-clip: padding-box;
   border-radius: 6px;
-  filter: drop-shadow(0 4px 0 rgba(12, 22, 42, 0.52));
+  filter:
+    drop-shadow(0 0 11px rgba(248, 186, 94, 0.18))
+    drop-shadow(0 4px 0 rgba(12, 22, 42, 0.52));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BLINKING PIXEL CHRISTMAS FAIRY LIGHTS GARLAND (artwork.neocities.org/xmas)
+   ═══════════════════════════════════════════════════════════════════════ */
+.xmas-lights-garland {
+  width: 100%;
+  height: 24px;
+  background-image: url("../pixels/xmas_lights.gif");
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: auto 22px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 5px rgba(255, 218, 112, 0.72))
+    drop-shadow(0 2px 5px rgba(235, 82, 96, 0.34));
+}
+
+.xmas-lights-garland.splash-lights {
+  position: absolute;
+  top: var(--safe-top);
+  left: 0;
+  right: 0;
+  z-index: 7;
+}
+
+.xmas-lights-garland.top-garland {
+  position: relative;
+  z-index: 8;
+  margin-bottom: 4px;
+}
+
+.xmas-lights-garland.top-garland::before {
+  content: '';
+  position: absolute;
+  inset: -4px -8px 2px;
+  background: radial-gradient(ellipse 80% 100% at 50% 35%, rgba(255, 206, 108, 0.22) 0%, rgba(226, 72, 92, 0.1) 55%, transparent 85%);
+  pointer-events: none;
+}
+
+/* Subtle Rare-Loot Diagonal Shimmer Sweep for Ribbons & Key Buttons */
+@keyframes cozy-shimmer {
+  0%, 72% { transform: translateX(-145%) skewX(-24deg); opacity: 0; }
+  78%     { opacity: 0.72; }
+  94%     { opacity: 0.72; }
+  100%    { transform: translateX(260%) skewX(-24deg); opacity: 0; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -239,9 +293,9 @@ button, a {
   position: relative;
   z-index: 6;
   width: 100%;
-  max-width: 380px;
-  margin-top: clamp(112px, 21vh, 190px);
-  padding: 0 20px;
+  max-width: 400px;
+  margin-top: clamp(92px, 18vh, 174px);
+  padding: 0 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -253,16 +307,53 @@ button, a {
   font-size: 7.5px;
   letter-spacing: 0.1em;
   color: #fae3a8;
-  text-shadow: 0 1px 3px rgba(10, 18, 38, 0.88);
-  margin-bottom: 14px;
-  opacity: 0.92;
+  text-shadow: 0 1px 4px rgba(10, 18, 38, 0.9);
+  margin-bottom: 12px;
+  opacity: 0.94;
+}
+
+.splash-title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.splash-star-flank {
+  width: 28px;
+  height: auto;
+  flex-shrink: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 7px rgba(255, 220, 108, 0.85));
+  animation: star-flank-bob 2.6s ease-in-out infinite;
+}
+
+.splash-star-flank.right {
+  transform: scaleX(-1);
+  animation-delay: 0.65s;
+}
+
+@keyframes star-flank-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-3px) scale(1.06); }
+}
+
+.splash-star-flank.right {
+  animation-name: star-flank-bob-r;
+}
+
+@keyframes star-flank-bob-r {
+  0%, 100% { transform: scaleX(-1) translateY(0) scale(1); }
+  50%      { transform: scaleX(-1) translateY(-3px) scale(1.06); }
 }
 
 .game-title-main {
   font-family: var(--font-game);
-  font-size: clamp(20px, 6.2vw, 27px);
+  font-size: clamp(17.5px, 5.1vw, 24px);
   line-height: 1.38;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   color: #ffe394;
   text-shadow:
     -2px -2px 0 #4a220c,
@@ -271,8 +362,8 @@ button, a {
      2px  2px 0 #4a220c,
      0px  5px 0 #8a4419,
      0px  7px 0 #4a220c,
-     0px  0px 18px rgba(255, 214, 112, 0.45);
-  margin-bottom: 10px;
+     0px  0px 20px rgba(255, 214, 112, 0.58);
+  margin: 0;
   animation: title-float 3.2s ease-in-out infinite;
 }
 
@@ -283,7 +374,7 @@ button, a {
 
 .game-title-sub {
   font-family: var(--font-game);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.28em;
   text-indent: 0.28em;
   color: #fff6dc;
@@ -293,10 +384,30 @@ button, a {
     -1px  1px 0 #182748,
      1px  1px 0 #182748,
      0px  2px 6px rgba(10, 18, 38, 0.85);
-  margin-bottom: 24px;
+  margin-bottom: 10px;
+}
+
+.splash-xmas-banner {
+  font-family: var(--font-game);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: #ffe48a;
+  text-shadow:
+    0 1px 0 #522610,
+    0 0 10px rgba(255, 206, 92, 0.85),
+    0 0 18px rgba(236, 92, 108, 0.55);
+  margin-bottom: 20px;
+  animation: festive-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes festive-glow {
+  0%, 100% { opacity: 0.88; filter: brightness(1); }
+  50%      { opacity: 1;    filter: brightness(1.18); }
 }
 
 .game-enter-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -314,10 +425,23 @@ button, a {
     inset 0 0 0 2px var(--wood-hi),
     inset 0 -3px 0 #dfb873,
     0 4px 0 var(--wood-dark),
+    0 0 18px rgba(255, 214, 118, 0.42),
     0 8px 20px rgba(10, 18, 38, 0.58);
   cursor: pointer;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
   margin-bottom: 18px;
+}
+
+.game-enter-btn::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 38%;
+  height: 120%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  pointer-events: none;
+  animation: cozy-shimmer 4.2s ease-in-out infinite;
 }
 
 .game-enter-btn:active {
@@ -375,12 +499,14 @@ button, a {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition: none;
 }
 
 .loading-screen.leaving {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.42s ease, visibility 0.42s ease;
 }
 
 .loading-stage {
@@ -502,8 +628,15 @@ button, a {
   width: 100%;
   height: 100%;
   z-index: 1;
-  opacity: 0.48;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.main-snow-canvas.revealed {
+  opacity: 0.66;
+  visibility: visible;
 }
 
 .app-shell {
@@ -511,7 +644,17 @@ button, a {
   z-index: 2;
   max-width: 460px;
   margin: 0 auto;
-  padding: calc(10px + var(--safe-top)) 10px calc(28vh + var(--safe-bottom));
+  padding: calc(2px + var(--safe-top)) 10px calc(26vh + var(--safe-bottom));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s ease;
+}
+
+.app-shell.revealed {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .hud-box {
@@ -528,13 +671,13 @@ button, a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .hud-left {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -548,11 +691,20 @@ button, a {
 .hud-brand-text {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink);
   white-space: nowrap;
   letter-spacing: -0.02em;
   text-shadow: 0 1px 0 rgba(255, 245, 214, 0.55);
+}
+
+.hud-xmas-tree {
+  height: 17px;
+  width: auto;
+  flex-shrink: 0;
+  margin-left: 1px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(74, 37, 17, 0.25));
 }
 
 .hud-pipe {
@@ -592,7 +744,7 @@ button, a {
 }
 
 .stamina-track {
-  width: 44px;
+  width: 39px;
   height: 10px;
   background: #42210e;
   border: 1.5px solid var(--wood-dark);
@@ -653,9 +805,10 @@ button, a {
 }
 
 @media (max-width: 374px) {
-  .hud-brand-text { font-size: 12px; }
+  .hud-brand-text { font-size: 11.5px; }
+  .hud-xmas-tree { height: 17px; }
   .hud-right-row { font-size: 10px; gap: 3px; }
-  .stamina-track { width: 40px; }
+  .stamina-track { width: 38px; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -667,7 +820,7 @@ button, a {
   z-index: 300;
   padding-top: 3px;
   padding-bottom: 10px;
-  background: linear-gradient(180deg, rgba(16, 32, 58, 0.96) 0%, rgba(16, 32, 58, 0.96) 92%, rgba(16, 32, 58, 0) 100%);
+  background: linear-gradient(180deg, rgba(22, 34, 62, 0.92) 0%, rgba(26, 38, 66, 0.90) 92%, rgba(26, 38, 66, 0) 100%);
 }
 
 .folder-tabs {
@@ -788,6 +941,28 @@ button, a {
   position: absolute;
   inset: 0;
   z-index: 4;
+}
+
+/* Twinkling Christmas Landmark Sparkles on Macau Pixel Map */
+.map-sparkles-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.map-twinkle-sparkle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(255, 232, 128, 0.95));
+  animation: map-sparkle-twinkle 2.1s ease-in-out infinite;
+}
+
+@keyframes map-sparkle-twinkle {
+  0%, 100% { opacity: 0.32; transform: translate(-50%, -50%) scale(0.75); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.18); }
 }
 
 .map-pin {
@@ -1071,6 +1246,7 @@ button, a {
 
 .ribbon-center {
   position: relative;
+  overflow: hidden;
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -1084,6 +1260,18 @@ button, a {
   box-shadow:
     inset 0 1.5px 0 rgba(255, 252, 240, 0.88),
     inset 0 -1.5px 0 rgba(188, 130, 62, 0.42);
+}
+
+.ribbon-center::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 34%;
+  height: 130%;
+  background: linear-gradient(90deg, transparent, rgba(255, 252, 236, 0.62), transparent);
+  pointer-events: none;
+  animation: cozy-shimmer 5.2s ease-in-out infinite;
 }
 
 .ribbon-star-ico {
@@ -1423,6 +1611,8 @@ button, a {
 }
 
 .stamp-clear-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1444,6 +1634,18 @@ button, a {
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
+.stamp-clear-btn::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 36%;
+  height: 130%;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 224, 0.56), transparent);
+  pointer-events: none;
+  animation: cozy-shimmer 4.6s ease-in-out infinite;
+}
+
 .stamp-clear-btn:active {
   transform: translateY(2px);
   box-shadow: inset 0 1px 0 #ffedc0, 0 1px 0 rgba(74, 37, 17, 0.55);
@@ -1457,23 +1659,82 @@ button, a {
     0 3px 0 rgba(36, 99, 54, 0.65);
 }
 
-/* Footer Starry Night Sky + Flying Santa Sleigh */
-.footer-sleigh-sky {
-  margin-top: 18px;
-  padding: 6px 0;
+/* Festive Retro Neocities Christmas Pixel Theater Footer */
+.footer-xmas-theater {
+  margin-top: 20px;
+  padding: 6px 4px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   pointer-events: none;
+  position: relative;
 }
 
 .footer-sleigh-track {
   position: relative;
   width: 100%;
-  height: 46px;
+  height: 44px;
   overflow: hidden;
   pointer-events: none;
+}
+
+.footer-village-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 6px 10px;
+  background: radial-gradient(ellipse 88% 52% at 50% 90%, rgba(255, 226, 152, 0.24) 0%, rgba(235, 110, 128, 0.10) 56%, transparent 82%);
+}
+
+.footer-village-stage::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 224, 0.65) 22%, rgba(255, 232, 168, 0.82) 50%, rgba(255, 246, 224, 0.65) 78%, transparent);
+}
+
+.village-item {
+  width: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 5px rgba(10, 18, 38, 0.65));
+}
+
+.village-item.item-presents { height: 34px; }
+.village-item.item-tree     { height: 64px; }
+.village-item.item-house    { height: 58px; }
+.village-item.item-snowman  { height: 52px; }
+.village-item.item-fawn     { height: 34px; }
+.village-item.item-globe    { height: 30px; }
+
+@media (max-width: 374px) {
+  .village-item.item-presents { height: 28px; }
+  .village-item.item-tree     { height: 54px; }
+  .village-item.item-house    { height: 48px; }
+  .village-item.item-snowman  { height: 44px; }
+  .village-item.item-fawn     { height: 28px; }
+  .village-item.item-globe    { height: 26px; }
+}
+
+.footer-merry-msg {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: #ffe48a;
+  text-align: center;
+  text-shadow:
+    0 1px 0 #522610,
+    0 0 10px rgba(255, 206, 92, 0.85),
+    0 0 18px rgba(230, 82, 102, 0.55);
+  animation: festive-glow 2.2s ease-in-out infinite;
 }
 
 .footer-sleigh-glider,

@@ -11,21 +11,27 @@
   <meta name="theme-color" content="#101e36" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="stylesheet" href="assets/css/style.css?v=27" />
+  <link rel="stylesheet" href="assets/css/style.css?v=31" />
 </head>
 <body class="no-scroll">
 
-  <!-- ═══ 1. SPLASH SCREEN (9:16 Winter Cabin + Subtle CRT + Floating Title) ═══ -->
+  <!-- ═══ 1. SPLASH SCREEN (9:16 Winter Cabin + Blinking Lights + Twinkling Stars) ═══ -->
   <section class="splash-screen" id="splash-screen" role="dialog" aria-label="EARTH ONLINE 开场进入页">
     <div class="splash-stage">
+      <div class="xmas-lights-garland splash-lights" aria-hidden="true"></div>
       <div class="crt-scanlines" aria-hidden="true"></div>
       <canvas class="snow-canvas" id="splash-snow-canvas" aria-hidden="true"></canvas>
 
       <div class="splash-hero">
         <div class="retro-ver-badge">★ WINTER QUEST · VER 2026.12 ★</div>
-        <h1 class="game-title-main">EARTH ONLINE</h1>
+        <div class="splash-title-row">
+          <img class="px-art splash-star-flank" src="assets/pixels/xmas_star_lights.gif" alt="" aria-hidden="true" />
+          <h1 class="game-title-main">EARTH ONLINE</h1>
+          <img class="px-art splash-star-flank right" src="assets/pixels/xmas_star_lights.gif" alt="" aria-hidden="true" />
+        </div>
         <div class="game-title-sub">· TRAVEL ·</div>
-        <button type="button" class="game-enter-btn" id="game-enter-btn">
+        <div class="splash-xmas-banner">✨ MERRY XMAS · MACAO 2026 ✨</div>
+        <button type="button" class="game-enter-btn shimmer-fx" id="game-enter-btn">
           <span class="enter-cursor" aria-hidden="true">&#9654;</span>
           <span>ENTER</span>
         </button>
@@ -61,8 +67,10 @@
   <!-- Gentle Background Pixel Snowfall on Main Night Sky (pointer-events: none) -->
   <canvas class="main-snow-canvas" id="main-snow-canvas" aria-hidden="true"></canvas>
 
-  <!-- ═══ 3. MAIN INTERFACE (SVG Sculpted Wooden UI + Rounded Chinese Typography) ═══ -->
+  <!-- ═══ 3. MAIN INTERFACE (Festive Fairy Lights + Warm Cozy Wooden UI) ═══ -->
   <div class="app-shell" id="app-shell">
+    <!-- Top Full-Width Blinking Pixel Christmas Fairy Lights Garland (artwork.neocities.org/xmas) -->
+    <div class="xmas-lights-garland top-garland" aria-hidden="true"></div>
 
     <!-- Top Compact Single-Block Rounded SVG Wooden HUD (Warm Orange-Gold Gradient) -->
     <header class="stardew-box hud-box">
@@ -70,6 +78,7 @@
         <div class="hud-left">
           <span class="hud-globe-wrap" id="hud-globe-ico" aria-hidden="true"></span>
           <span class="hud-brand-text">地球旅行online <span class="hud-pipe">|</span> 澳门</span>
+          <img class="px-art hud-xmas-tree" src="assets/pixels/xmas_hud_tree.gif" alt="" aria-hidden="true" />
         </div>
 
         <div class="hud-right">
@@ -106,6 +115,9 @@
           <!-- 8 Exact Warm-Gold Landmark Pins -->
           <div class="map-pins-overlay" id="map-pins-overlay"></div>
 
+          <!-- Landmark Christmas Twinkling Sparkles (pointer-events: none) -->
+          <div class="map-sparkles-overlay" id="map-sparkles-overlay" aria-hidden="true"></div>
+
           <!-- Original Transparent Pixel Bear Actor -->
           <div class="bear-actor idle" id="bear-actor" role="button" tabindex="0" aria-label="戳一戳像素小熊">
             <div class="bear-shadow"></div>
@@ -133,10 +145,20 @@
     <main class="main-content">
       <section class="itinerary-list" id="itinerary-list" aria-label="澳门一日游行程任务卡"></section>
 
-      <footer class="footer-sleigh-sky" aria-hidden="true">
-        <div class="footer-sleigh-track">
+      <!-- Festive Retro Neocities Christmas Pixel Theater Footer -->
+      <footer class="footer-xmas-theater" aria-label="圣诞像素小剧场">
+        <div class="footer-sleigh-track" aria-hidden="true">
           <img class="px-art footer-sleigh-glider" src="assets/pixels/xmas_fly_santa.gif" alt="" />
         </div>
+        <div class="footer-village-stage" aria-hidden="true">
+          <img class="px-art village-item item-presents" src="assets/pixels/xmas_presents.gif" alt="" />
+          <img class="px-art village-item item-tree" src="assets/pixels/xmas_tree_goodies.gif" alt="" />
+          <img class="px-art village-item item-house" src="assets/pixels/xmas_house.gif" alt="" />
+          <img class="px-art village-item item-snowman" src="assets/pixels/xmas_snowman_cute.gif" alt="" />
+          <img class="px-art village-item item-fawn" src="assets/pixels/xmas_fawn.gif" alt="" />
+          <img class="px-art village-item item-globe" src="assets/pixels/xmas_snowglobe.gif" alt="" />
+        </div>
+        <div class="footer-merry-msg">★ Merry Christmas! 祝你在澳门玩得开心 ★</div>
         <div class="footer-sky-caption">★ EARTH ONLINE · MACAO 2026.12.22 ★</div>
       </footer>
     </main>
@@ -205,7 +227,7 @@
   <!-- ═══ 7. TOAST ═══ -->
   <div class="px-toast" id="px-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/pixel-art.js?v=28"></script>
-  <script src="assets/js/app.js?v=28"></script>
+  <script src="assets/js/pixel-art.js?v=31"></script>
+  <script src="assets/js/app.js?v=31"></script>
 </body>
 </html>

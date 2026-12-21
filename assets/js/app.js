@@ -44,12 +44,12 @@
   ];
 
   const POKE_LINES = [
-    '嗅嗅…前面好像有刚出炉的蛋挞香味！',
-    '记得 18:00 蹲伦敦人天使灯亮灯呀！',
-    '美高梅的免费奶茶和小吃在向我们招手~',
-    '大三巴和东望洋新街今天超级出片哦！',
-    '别忘了提前打开支付宝【澳门巴士码】！',
-    '呜哇~再戳我头上的冬青果就要掉下来啦！'
+    '圣诞快乐！今天也是闪闪发光的一天✨',
+    '快去美高梅领热乎乎的免费奶茶呀！',
+    '18:00伦敦人亮灯超浪漫的，冲！',
+    '嗅嗅…官也街的蛋挞和圣诞夜风也太香啦！',
+    '大三巴和东望洋新街今天一定出人生大片！',
+    '叮叮当~再戳我头上的冬青果要亮灯啦✨'
   ];
 
   const STOPS = [
@@ -63,7 +63,7 @@
       pinX: 21,
       pinY: 30,
       pinText: '出发',
-      dialogue: '证件带齐了吗，准备出发！',
+      dialogue: '圣诞快乐！证件带齐，开心出发✨',
       busOutbound: '07:55 万象汇广场公交站（往松山湖方向）上车，直达澳门拱北口岸',
       borderTip: '大巴终点下车，经拱北口岸过关入澳（约需 20–30 分钟）',
       outboundImage: {
@@ -81,7 +81,7 @@
       pinX: 34.5,
       pinY: 29,
       pinText: '01',
-      dialogue: '第一站大三巴！17路公交出发~',
+      dialogue: '第一站大三巴！17路公交出发咯~',
       lootMsg: '获得道具【复古胶片记忆 ×1】',
       lootShort: '复古胶片记忆 ×1（01 大三巴牌坊）',
       traffic: {
@@ -185,7 +185,7 @@
       pinX: 64,
       pinY: 34,
       pinText: '04',
-      dialogue: '冲去吧台领免费奶茶+小吃回满体力！',
+      dialogue: '快去美高梅领热乎乎的免费奶茶呀！',
       isHealStage: true,
       lootMsg: '饮用【免费奶茶+小吃】，体力值 +80 瞬间回满！',
       lootShort: '免费奶茶+小吃 体力回满（04 美高梅）',
@@ -217,7 +217,7 @@
       pinX: 84,
       pinY: 77,
       pinText: '05',
-      dialogue: '蹲每晚 18:00 伦敦人天使灯亮灯！',
+      dialogue: '18:00伦敦人亮灯超浪漫的，冲！',
       lootMsg: '触发限时奇观【18:00 天使灯亮灯】',
       lootShort: '18:00 天使灯奇观（05 伦敦人/巴黎人）',
       traffic: {
@@ -284,7 +284,7 @@
       pinX: 38,
       pinY: 76,
       pinText: '返程',
-      dialogue: '满载而归，回松山湖啦！',
+      dialogue: '满载星光而归，圣诞快乐呀✨',
       toBorder: '步行到银河酒店，乘坐免费发财车到澳门拱北口岸',
       busReturn: '20:20 澳门拱北口岸上车，直达松山湖万象汇',
       amapButtons: [
@@ -450,46 +450,56 @@
 
   function runPhasedLoading() {
     const loadingEl = document.getElementById('loading-screen');
+    const appShell = document.getElementById('app-shell');
+    const mainSnow = document.getElementById('main-snow-canvas');
     if (!loadingEl) return;
 
+    // Show solid opaque loading screen IMMEDIATELY behind fading splash (zero spoiler!)
+    loadingEl.classList.remove('leaving');
     loadingEl.classList.add('show');
     loadingEl.setAttribute('aria-hidden', 'false');
     stopLoadSnow = PA.startPixelSnow(document.getElementById('loading-snow-canvas'));
     setLoadingProgress(0, '正在连接澳门服务器...', false);
 
-    // Stage 1: 0% -> 35%
+    // Stage 1: 0% -> 35% (begins right as splash cross-fades out)
     setTimeout(() => {
       setLoadingProgress(35, '正在连接澳门服务器...', false);
-    }, 120);
+    }, 360);
 
     // Stage 2: 35% -> 72% (realistic pause)
     setTimeout(() => {
       setLoadingProgress(72, '正在铺设大三巴冬日雪景...', false);
-    }, 920);
+    }, 1120);
 
     // Stage 3: 72% -> 92%
     setTimeout(() => {
       setLoadingProgress(92, '正在打包美高梅免费奶茶...', false);
-    }, 1680);
+    }, 1860);
 
-    // Stage 4: 100% -> "★ 欢迎降落到 澳门！" (hold 0.45s then smoothly enter main)
+    // Stage 4: 100% -> "★ 欢迎降落到 澳门！" (hold 0.48s then reveal main UI cleanly!)
     setTimeout(() => {
       PA.sfx.clear();
       setLoadingProgress(100, '★ 欢迎降落到 澳门！', true);
-    }, 2200);
+    }, 2380);
 
     setTimeout(() => {
-      loadingEl.classList.add('leaving');
+      // Unveil main app underneath right as loading screen begins fading out
+      if (appShell) appShell.classList.add('revealed');
+      if (mainSnow) mainSnow.classList.add('revealed');
+      PA.startPixelSnow(mainSnow);
+      positionBearAndBubble(bearPos.x, bearPos.y);
+
       loadingEl.classList.remove('show');
+      loadingEl.classList.add('leaving');
       loadingEl.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('no-scroll');
+
       setTimeout(() => {
         stopLoadSnow();
         loadingEl.style.display = 'none';
-        PA.startPixelSnow(document.getElementById('main-snow-canvas'));
         positionBearAndBubble(bearPos.x, bearPos.y);
-      }, 440);
-    }, 2680);
+      }, 450);
+    }, 2880);
   }
 
   function setupSplash() {
@@ -504,13 +514,13 @@
         entering = true;
         PA.sfx.click();
 
-        // 0.35s deep starry night fade-out -> enter phased sleigh loading screen
+        // Mount opaque loading screen underneath FIRST so fading splash NEVER reveals main page!
+        runPhasedLoading();
         splash.classList.add('leaving');
         setTimeout(() => {
           stopSplashSnow();
           splash.style.display = 'none';
-          runPhasedLoading();
-        }, 350);
+        }, 360);
       });
     }
   }
@@ -540,9 +550,30 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         PA.sfx.click();
+        const r = btn.getBoundingClientRect();
+        PA.burstFestiveStars(r.left + r.width / 2, r.top + r.height / 2, 8, true);
         goToStep(Number(btn.dataset.pinIdx), { scroll: true });
       });
     });
+  }
+
+  function renderMapSparkles() {
+    const host = document.getElementById('map-sparkles-overlay');
+    if (!host) return;
+    const spots = [
+      { x: 33.5, y: 21.5, delay: '0s',    size: 11 }, // 大三巴顶圣诞星光
+      { x: 55.5, y: 24.5, delay: '0.7s',  size: 11 }, // 永利发财树星光
+      { x: 64.5, y: 26.5, delay: '1.3s',  size: 10 }, // 美高梅灯饰星光
+      { x: 84.5, y: 69.0, delay: '0.35s', size: 12 }, // 伦敦人/巴黎人天使灯星光
+      { x: 62.5, y: 70.5, delay: '1.05s', size: 10 }  // 官也街夜色星光
+    ];
+    const src = PA.getSprite('sparkle', 2);
+    host.innerHTML = spots.map(s => `
+      <img class="map-twinkle-sparkle px-art"
+           src="${src}"
+           style="left:${s.x}%;top:${s.y}%;width:${s.size}px;animation-delay:${s.delay}"
+           alt="" aria-hidden="true" />
+    `).join('');
   }
 
   function positionBubble(xPct, yPct) {
@@ -683,11 +714,16 @@
     bearRAF = requestAnimationFrame(step);
   }
 
-  // Poke Bear Easter Egg
-  function pokeBear() {
+  // Poke Bear Easter Egg (+ Festive Gold & Red Starlight Ring!)
+  function pokeBear(clickEvent) {
     PA.sfx.poke();
     const actor = document.getElementById('bear-actor');
     if (actor) {
+      const r = actor.getBoundingClientRect();
+      const cx = (clickEvent && typeof clickEvent.clientX === 'number') ? clickEvent.clientX : (r.left + r.width / 2);
+      const cy = (clickEvent && typeof clickEvent.clientY === 'number') ? clickEvent.clientY : (r.top + r.height / 2);
+      PA.burstFestiveStars(cx, cy, 8, true);
+
       actor.classList.remove('poked');
       void actor.offsetWidth;
       actor.classList.add('poked');
@@ -1443,7 +1479,7 @@
     fetchMacauWeather();
 
     // Inject Smooth Illustrated UI Icons into HUD, Map Overview & Pixel Stardrop into Victory Modal
-    document.getElementById('hud-globe-ico').innerHTML = PA.imgTag('icEarthHat', 2, 'ui-ico', 27);
+    document.getElementById('hud-globe-ico').innerHTML = PA.imgTag('icEarthHat', 2, 'ui-ico', 24);
     document.getElementById('hud-weather-ico').innerHTML = PA.imgTag('icSun', 2, 'ui-ico', 14);
     document.getElementById('sfx-ico').innerHTML = PA.imgTag('icSpeakerOff', 2, 'ui-ico', 14);
     document.getElementById('map-overview-ico').innerHTML = PA.imgTag('icZoom', 2, 'ui-ico', 12);
@@ -1462,6 +1498,7 @@
     renderFolderTabs();
     renderItinerary();
     renderMapPins();
+    renderMapSparkles();
     updateHudStats(false);
     setBubbleText(STOPS[0].dialogue);
     positionBearAndBubble(bearPos.x, bearPos.y);
@@ -1490,7 +1527,7 @@
     // Bear Poke Easter Egg
     document.getElementById('bear-actor').addEventListener('click', (e) => {
       e.stopPropagation();
-      pokeBear();
+      pokeBear(e);
     });
 
     // Fortune & Victory Modal Controls
