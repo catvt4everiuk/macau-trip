@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90">
+  <defs>
+    <linearGradient id="railTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecae63"/>
+      <stop offset="32%" stop-color="#cb7f3c"/>
+      <stop offset="76%" stop-color="#a55a24"/>
+      <stop offset="100%" stop-color="#793c16"/>
+    </linearGradient>
+    <linearGradient id="railLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ecae63"/>
+      <stop offset="32%" stop-color="#cb7f3c"/>
+      <stop offset="76%" stop-color="#a55a24"/>
+      <stop offset="100%" stop-color="#793c16"/>
+    </linearGradient>
+    <linearGradient id="pegGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7cf8d"/>
+      <stop offset="50%" stop-color="#d08441"/>
+      <stop offset="100%" stop-color="#8b491c"/>
+    </linearGradient>
+    <!-- Exact 24..66 cutout matching CSS border-image-slice: 24 with ZERO gap! -->
+    <mask id="hollowCenter">
+      <rect x="0" y="0" width="90" height="90" fill="#ffffff"/>
+      <rect x="24" y="24" width="42" height="42" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#hollowCenter)">
+    <!-- Outer soft warm dark-brown rounded silhouette -->
+    <rect x="4" y="4" width="82" height="82" rx="10" ry="10" fill="#522610"/>
+
+    <!-- Top & Bottom horizontal oak rails reaching flush to x=24..66 -->
+    <rect x="7" y="7" width="76" height="17" rx="5" fill="url(#railTop)"/>
+    <rect x="7" y="66" width="76" height="17" rx="5" fill="url(#railTop)"/>
+
+    <!-- Left & Right vertical oak rails reaching flush to y=24..66 -->
+    <rect x="7" y="7" width="17" height="76" rx="5" fill="url(#railLeft)"/>
+    <rect x="66" y="7" width="17" height="76" rx="5" fill="url(#railLeft)"/>
+
+    <!-- Warm sunlit chamfer highlights -->
+    <line x1="22" y1="10.2" x2="68" y2="10.2" stroke="#f8d292" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    <line x1="22" y1="69.5" x2="68" y2="69.5" stroke="#f5c67d" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+    <line x1="10.2" y1="22" x2="10.2" y2="68" stroke="#f8d292" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    <line x1="69.5" y1="22" x2="69.5" y2="68" stroke="#f5c67d" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+
+    <!-- Subtle wood grain streaks -->
+    <line x1="25" y1="16.5" x2="65" y2="16.5" stroke="#7d3f18" stroke-width="1.1" stroke-linecap="round" opacity="0.46"/>
+    <line x1="25" y1="76.5" x2="65" y2="76.5" stroke="#693212" stroke-width="1.1" stroke-linecap="round" opacity="0.54"/>
+    <line x1="16.5" y1="25" x2="16.5" y2="65" stroke="#7d3f18" stroke-width="1.1" stroke-linecap="round" opacity="0.46"/>
+    <line x1="76.5" y1="25" x2="76.5" y2="65" stroke="#693212" stroke-width="1.1" stroke-linecap="round" opacity="0.54"/>
+
+    <!-- Crisp inner warm-brown rim right along the 24..66 edge -->
+    <rect x="22.5" y="22.5" width="45" height="45" rx="2" ry="2" fill="none" stroke="#683516" stroke-width="3"/>
+  </g>
+
+  <!-- 4 Sculpted Protruding Rounded Wooden Corner Pegs (木榫节点) -->
+  <rect x="1.5" y="1.5" width="17" height="17" rx="4.5" fill="#4f240f"/>
+  <rect x="3.5" y="3.5" width="13" height="13" rx="3" fill="url(#pegGrad)"/>
+  <rect x="5.2" y="5.2" width="5.5" height="2.4" rx="1.2" fill="#fde3b0" opacity="0.88"/>
+  <circle cx="10.2" cy="10.4" r="1.4" fill="#6b3414" opacity="0.52"/>
+
+  <rect x="71.5" y="1.5" width="17" height="17" rx="4.5" fill="#4f240f"/>
+  <rect x="73.5" y="3.5" width="13" height="13" rx="3" fill="url(#pegGrad)"/>
+  <rect x="75.2" y="5.2" width="5.5" height="2.4" rx="1.2" fill="#fde3b0" opacity="0.88"/>
+  <circle cx="80.2" cy="10.4" r="1.4" fill="#6b3414" opacity="0.52"/>
+
+  <rect x="1.5" y="71.5" width="17" height="17" rx="4.5" fill="#4f240f"/>
+  <rect x="3.5" y="73.5" width="13" height="13" rx="3" fill="url(#pegGrad)"/>
+  <rect x="5.2" y="75.2" width="5.5" height="2.4" rx="1.2" fill="#fde3b0" opacity="0.88"/>
+  <circle cx="10.2" cy="80.4" r="1.4" fill="#6b3414" opacity="0.52"/>
+
+  <rect x="71.5" y="71.5" width="17" height="17" rx="4.5" fill="#4f240f"/>
+  <rect x="73.5" y="73.5" width="13" height="13" rx="3" fill="url(#pegGrad)"/>
+  <rect x="75.2" y="75.2" width="5.5" height="2.4" rx="1.2" fill="#fde3b0" opacity="0.88"/>
+  <circle cx="80.2" cy="80.4" r="1.4" fill="#6b3414" opacity="0.52"/>
+</svg>

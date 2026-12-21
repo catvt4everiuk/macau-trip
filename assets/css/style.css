@@ -1,0 +1,1718 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   地球旅行online | 澳门 — REFINED WARM WOODEN SVG + ROUNDED SANS EDITION
+   Clean Rounded Chinese Typography · Sculpted 9-Slice SVG Oak Frames
+   Swallowtail Parchment Ribbons · Zero Pure Black · Exact 16:9 Map Lock
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'PressStart2P';
+  src: url('../fonts/press-start-2p.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Smooth, chunky, warm modern rounded/sans-serif Chinese font stack */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Pixel font reserved ONLY for splash English title, version badge, and micro game digits */
+  --font-game: 'PressStart2P', monospace;
+
+  /* Starry Winter Night Sky */
+  --night-deep: #10203a;
+  --night-mid: #193156;
+
+  /* Warm Carved Oak & Deep Warm Brown Palette (Zero #000!) */
+  --wood-dark: #4f2610;
+  --wood-shadow: #6b3a1a;
+  --wood-mid: #c57a3a;
+  --wood-hi: #eab066;
+
+  /* Warm Creamy Parchment */
+  --parchment-hi: #fdf4df;
+  --parchment: #f7e6c4;
+  --parchment-deep: #edd3a4;
+
+  /* Soft Warm-Brown Ink & Accents */
+  --ink: #4a2511;
+  --ink-soft: #6b3a1a;
+  --berry: #c23b47;
+  --berry-deep: #8f232f;
+  --pine: #368f4e;
+  --pine-deep: #246336;
+  --gold-hi: #fcebc8;
+  --gold-mid: #f2d096;
+  --gold-deep: #c98624;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  font-size: 14px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: clip;
+  line-height: 1.62;
+  background-color: var(--night-deep);
+  background-image:
+    radial-gradient(2px 2px at 14% 12%, rgba(255, 245, 200, 0.72), transparent),
+    radial-gradient(2px 2px at 84% 16%, rgba(190, 232, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 36% 29%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(2px 2px at 68% 44%, rgba(255, 230, 175, 0.55), transparent),
+    radial-gradient(2px 2px at 20% 68%, rgba(190, 232, 255, 0.52), transparent),
+    radial-gradient(2px 2px at 88% 76%, rgba(255, 255, 255, 0.5), transparent),
+    linear-gradient(180deg, #10203a 0%, #193156 48%, #142847 82%, #0d1a30 100%);
+  background-attachment: fixed;
+  /* Crisp smooth antialiasing for rounded Chinese sans-serif */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.no-scroll {
+  overflow: hidden;
+  touch-action: none;
+}
+
+img, canvas {
+  max-width: 100%;
+  display: block;
+}
+
+button, a {
+  font-family: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.px-art,
+.px-ico,
+.xmas-click-particle,
+.snow-canvas,
+.main-snow-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.px-ico,
+.ui-ico {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SCULPTED 9-SLICE SVG ROUNDED WOODEN FRAME (.stardew-box)
+   Exact 24..66 Slice Flush Overlap => ZERO Inner Dark Gap on Any DPR!
+   ═══════════════════════════════════════════════════════════════════════ */
+.stardew-box {
+  position: relative;
+  border: 12px solid transparent;
+  border-image-source: url("../images/wood-frame.svg?v=26");
+  border-image-slice: 24;
+  border-image-width: 13px;
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+  background: linear-gradient(180deg, var(--parchment-hi) 0%, var(--parchment) 14%, var(--parchment) 88%, var(--parchment-deep) 100%);
+  background-clip: padding-box;
+  border-radius: 6px;
+  filter: drop-shadow(0 4px 0 rgba(12, 22, 42, 0.52));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   GLOBAL CLICK / TOUCH PIXEL STARLIGHT PARTICLES (pointer-events: none)
+   ═══════════════════════════════════════════════════════════════════════ */
+.xmas-click-particle {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: xmas-burst 0.85s cubic-bezier(0.18, 0.72, 0.3, 1) forwards;
+}
+
+@keyframes xmas-burst {
+  0%   { transform: translate3d(0, 0, 0) scale(0.8) rotate(0deg); opacity: 1; }
+  38%  { transform: translate3d(var(--dx, 14px), var(--dy, -20px), 0) scale(1.1) rotate(var(--rot, 10deg)); opacity: 1; }
+  100% { transform: translate3d(calc(var(--dx, 14px) * 1.15), calc(var(--dy, -20px) + var(--fall, 40px)), 0) scale(0.7) rotate(calc(var(--rot, 10deg) * 1.4)); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   1. SPLASH SCREEN (9:16 Winter Cabin + Subtle CRT + Floating Title)
+   ═══════════════════════════════════════════════════════════════════════ */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0c172d 0%, #142748 60%, #0a1426 100%);
+  overflow: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.splash-screen.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-screen.leaving,
+.splash-screen.leaving * {
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.splash-stage {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  background-color: #101e3a;
+  background-image:
+    linear-gradient(180deg, rgba(12, 22, 46, 0.32) 0%, rgba(12, 22, 46, 0.08) 46%, rgba(12, 22, 46, 0) 68%),
+    url("../images/splash-bg.png?v=3");
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  overflow: hidden;
+}
+
+@media (min-width: 500px) {
+  .splash-stage {
+    border-left: 3px solid var(--wood-dark);
+    border-right: 3px solid var(--wood-dark);
+    box-shadow: 0 0 42px rgba(8, 14, 30, 0.78);
+  }
+}
+
+/* Subtle CRT Pixel Scanlines (Warm Deep Indigo Tint, Opacity 0.065) */
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(10, 18, 38, 0.065) 0px,
+    rgba(10, 18, 38, 0.065) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.splash-hero {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 380px;
+  margin-top: clamp(112px, 21vh, 190px);
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.retro-ver-badge {
+  font-family: var(--font-game);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  color: #fae3a8;
+  text-shadow: 0 1px 3px rgba(10, 18, 38, 0.88);
+  margin-bottom: 14px;
+  opacity: 0.92;
+}
+
+.game-title-main {
+  font-family: var(--font-game);
+  font-size: clamp(20px, 6.2vw, 27px);
+  line-height: 1.38;
+  letter-spacing: 0.05em;
+  color: #ffe394;
+  text-shadow:
+    -2px -2px 0 #4a220c,
+     2px -2px 0 #4a220c,
+    -2px  2px 0 #4a220c,
+     2px  2px 0 #4a220c,
+     0px  5px 0 #8a4419,
+     0px  7px 0 #4a220c,
+     0px  0px 18px rgba(255, 214, 112, 0.45);
+  margin-bottom: 10px;
+  animation: title-float 3.2s ease-in-out infinite;
+}
+
+@keyframes title-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+.game-title-sub {
+  font-family: var(--font-game);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: #fff6dc;
+  text-shadow:
+    -1px -1px 0 #182748,
+     1px -1px 0 #182748,
+    -1px  1px 0 #182748,
+     1px  1px 0 #182748,
+     0px  2px 6px rgba(10, 18, 38, 0.85);
+  margin-bottom: 24px;
+}
+
+.game-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 184px;
+  padding: 12px 26px;
+  font-family: var(--font-game);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fff7e0 0%, #f5daa0 100%);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 0 0 2px var(--wood-hi),
+    inset 0 -3px 0 #dfb873,
+    0 4px 0 var(--wood-dark),
+    0 8px 20px rgba(10, 18, 38, 0.58);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  margin-bottom: 18px;
+}
+
+.game-enter-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 0 0 2px var(--wood-hi),
+    0 2px 0 var(--wood-dark),
+    0 4px 10px rgba(10, 18, 38, 0.5);
+}
+
+.enter-cursor {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--berry);
+  animation: cursor-blink 0.85s steps(2, end) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.15; }
+}
+
+.game-caption {
+  font-family: var(--font-game);
+  font-size: 8.5px;
+  line-height: 2.25;
+  letter-spacing: 0.04em;
+  color: #e4f0ff;
+  text-shadow:
+    -1px -1px 0 #142444,
+     1px -1px 0 #142444,
+    -1px  1px 0 #142444,
+     1px  1px 0 #142444,
+     0px  2px 6px rgba(10, 18, 38, 0.88);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   2. LOADING SCREEN (Phased Progress + Flipped Santa Sleigh Runner)
+   ═══════════════════════════════════════════════════════════════════════ */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0d1a33 0%, #162d52 55%, #0c172d 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+}
+
+.loading-screen.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.loading-screen.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-stage {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.loading-center {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  text-align: center;
+}
+
+.loading-progress-wrap {
+  position: relative;
+  width: 268px;
+  max-width: 84vw;
+  padding-top: 42px;
+}
+
+.loading-sleigh-track {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 40px;
+  pointer-events: none;
+}
+
+/* Original sprite faces LEFT => scaleX(-1) flips it RIGHT running Left -> Right! */
+.loading-sleigh-runner {
+  position: absolute;
+  bottom: 0;
+  left: 0%;
+  height: 38px;
+  width: auto;
+  transform: translateX(-50%) scaleX(-1);
+  filter: drop-shadow(0 2px 5px rgba(8, 15, 32, 0.72));
+  transition: left 0.45s cubic-bezier(0.25, 0.8, 0.35, 1);
+  pointer-events: none;
+}
+
+.loading-bar-frame {
+  width: 100%;
+  padding: 5px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #e5a55b 0%, #ba6f32 100%);
+  border: 3px solid var(--wood-dark);
+  box-shadow:
+    inset 0 1px 0 #f7cf8d,
+    0 5px 0 rgba(8, 15, 32, 0.62);
+}
+
+.loading-bar-track {
+  width: 100%;
+  height: 16px;
+  background: #3a1d0d;
+  border: 2px solid var(--wood-dark);
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 1px;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #62d46e 0px,
+    #62d46e 10px,
+    #f6cb52 10px,
+    #f6cb52 20px
+  );
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: width 0.45s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+.loading-msg {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.03em;
+  color: #ffe9b3;
+  text-shadow: 0 2px 4px rgba(10, 18, 38, 0.9);
+  min-height: 24px;
+}
+
+.loading-msg.done {
+  font-size: 16.5px;
+  color: #ffe27a;
+}
+
+.loading-pct {
+  font-family: var(--font-game);
+  font-size: 10px;
+  color: rgba(214, 232, 255, 0.82);
+  letter-spacing: 0.08em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   3. MAIN INTERFACE SHELL & TOP WARM ORANGE-GOLD SVG WOODEN HUD
+   ═══════════════════════════════════════════════════════════════════════ */
+.main-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(10px + var(--safe-top)) 10px calc(28vh + var(--safe-bottom));
+}
+
+.hud-box {
+  background: linear-gradient(180deg, #f8c682 0%, #efb060 100%);
+  background-clip: padding-box;
+  border-width: 11px;
+  border-image-width: 12px;
+  border-image-outset: 0;
+  padding: 5px 7px;
+  margin-bottom: 10px;
+}
+
+.hud-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hud-globe-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hud-brand-text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 0 rgba(255, 245, 214, 0.55);
+}
+
+.hud-pipe {
+  opacity: 0.55;
+  font-weight: 400;
+  margin: 0 1px;
+}
+
+.hud-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.hud-right-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.hud-weather-ico {
+  display: inline-flex;
+  align-items: center;
+}
+
+.stamina-e {
+  font-family: var(--font-game);
+  font-size: 8px;
+  color: var(--wood-dark);
+}
+
+.stamina-track {
+  width: 44px;
+  height: 10px;
+  background: #42210e;
+  border: 1.5px solid var(--wood-dark);
+  border-radius: 3px;
+  padding: 1px;
+  overflow: hidden;
+}
+
+.stamina-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 1.5px;
+  background: repeating-linear-gradient(
+    90deg,
+    #52d45e 0px,
+    #52d45e 4px,
+    #2b8a3a 4px,
+    #2b8a3a 5px
+  );
+  transition: width 0.45s ease;
+}
+
+.stamina-fill.healing {
+  filter: brightness(1.35);
+}
+
+.stamina-pct {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hud-progress-inline {
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hud-sfx-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 16px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.72;
+}
+
+.hud-sfx-mini.on {
+  opacity: 1;
+}
+
+@media (max-width: 374px) {
+  .hud-brand-text { font-size: 12px; }
+  .hud-right-row { font-size: 10px; gap: 3px; }
+  .stamina-track { width: 40px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   4. STICKY FOLDER TABS + LOCKED 16:9 MACAU PIXEL MAP + OVERVIEW BUTTON
+   ═══════════════════════════════════════════════════════════════════════ */
+.sticky-dock {
+  position: sticky;
+  top: var(--safe-top);
+  z-index: 300;
+  padding-top: 3px;
+  padding-bottom: 10px;
+  background: linear-gradient(180deg, rgba(16, 32, 58, 0.96) 0%, rgba(16, 32, 58, 0.96) 92%, rgba(16, 32, 58, 0) 100%);
+}
+
+.folder-tabs {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  align-items: end;
+  padding: 8px 9px 0;
+  position: relative;
+  z-index: 6;
+  margin-bottom: -3px;
+}
+
+.folder-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 4px 1px 5px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #f2bb74 0%, #db9547 100%);
+  border: 2px solid var(--wood-dark);
+  border-bottom: none;
+  box-shadow: inset 0 1.5px 0 rgba(255, 244, 214, 0.55);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.15;
+  text-align: center;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.folder-tab .tab-num {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 10px;
+  color: var(--wood-dark);
+  line-height: 1.05;
+}
+
+.folder-tab .tab-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 10px;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.folder-tab.single .tab-name {
+  font-size: 11px;
+}
+
+.folder-tab.active {
+  min-height: 41px;
+  padding-top: 6px;
+  padding-bottom: 7px;
+  z-index: 8;
+  background: linear-gradient(180deg, #fff5d4 0%, #f7d996 100%);
+  border-color: var(--wood-shadow);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 251, 236, 0.78),
+    0 -2px 10px rgba(255, 224, 130, 0.52);
+}
+
+.folder-tab.active .tab-num {
+  color: var(--berry-deep);
+}
+
+.folder-tab .tab-active-star {
+  display: none;
+  position: absolute;
+  top: -8px;
+  right: -5px;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(255, 226, 118, 0.92)) drop-shadow(0 1px 1px rgba(74, 34, 12, 0.42));
+}
+
+.folder-tab.active .tab-active-star {
+  display: block;
+}
+
+.folder-tab.cleared:not(.active) {
+  background: linear-gradient(180deg, #dfefc8 0%, #bad99a 100%);
+}
+
+/* Sculpted SVG Wood Map Frame */
+.map-box {
+  border-width: 11px;
+  border-image-width: 12px;
+  border-image-outset: 0;
+  padding: 0;
+  z-index: 5;
+}
+
+/* Strict 16:9 Lock Matching macau-pixel-map.png Native Aspect Ratio */
+.map-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #4e80a8;
+}
+
+/* object-fit: fill inside exact 16:9 container => ZERO crop & 100% coordinate precision! */
+.macau-pixel-map {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  pointer-events: none;
+}
+
+/* Unified Warm-Gold Parchment Map Pins (NO Red Departure Pin!) */
+.map-pins-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1.5px 5px;
+  min-width: 23px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fcecc6 0%, #eac37c 100%);
+  border: 1.8px solid var(--wood-shadow);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 234, 0.85),
+    0 2px 0 rgba(74, 37, 17, 0.42);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 9.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.map-pin:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+/* Active Pin: Bright Golden Outline + Soft Warm Glow */
+.map-pin.active {
+  z-index: 7;
+  background: linear-gradient(180deg, #fff8d6 0%, #f9d164 100%);
+  border-color: #ffea88;
+  box-shadow:
+    0 0 0 1.8px var(--wood-dark),
+    0 0 10px rgba(255, 224, 112, 0.95),
+    0 2px 0 rgba(74, 37, 17, 0.45);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.map-pin.cleared:not(.active) {
+  background: linear-gradient(180deg, #e7f6d2 0%, #b8de95 100%);
+  border-color: var(--pine-deep);
+}
+
+/* Restored Compact Warm-Wood Overview Button (🔍 全景) */
+.map-overview-btn {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fcebc8 0%, #eab96e 100%);
+  border: 1.8px solid var(--wood-dark);
+  box-shadow:
+    inset 0 1px 0 #fff9e6,
+    0 2px 0 rgba(74, 37, 17, 0.5);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 10.5px;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.map-overview-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(74, 37, 17, 0.5);
+}
+
+/* Original Transparent Pixel Bear Actor */
+.bear-actor {
+  position: absolute;
+  z-index: 8;
+  transform: translate(-50%, -94%);
+  cursor: pointer;
+  will-change: left, top;
+  padding: 3px;
+}
+
+.bear-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 18px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: rgba(58, 30, 14, 0.34);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bear-actor-body {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.bear-actor-body img {
+  height: 29px;
+  width: auto;
+  filter: drop-shadow(0 1px 0 rgba(74, 37, 17, 0.42));
+}
+
+.bear-actor.facing-left .bear-actor-body img {
+  transform: scaleX(-1);
+}
+
+.bear-actor.idle .bear-actor-body {
+  animation: bear-idle 1.4s steps(2, end) infinite;
+}
+
+.bear-actor.hopping .bear-actor-body {
+  animation: bear-hop 0.24s ease-in-out infinite;
+}
+
+.bear-actor.poked .bear-actor-body {
+  animation: bear-poke-jump 0.42s ease-out;
+}
+
+@keyframes bear-idle {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+@keyframes bear-hop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes bear-poke-jump {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-12px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.poke-heart {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  pointer-events: none;
+  z-index: 12;
+  animation: heart-rise 0.9s ease-out forwards;
+}
+
+@keyframes heart-rise {
+  0%   { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--hx, 0px)), -24px) scale(1.12); opacity: 0; }
+}
+
+/* In-Map Floating Warm Parchment Speech Bubble */
+.map-float-bubble {
+  position: absolute;
+  z-index: 9;
+  max-width: 148px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #fff7e2;
+  border: 1.8px solid var(--wood-shadow);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 4px rgba(74, 37, 17, 0.3);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 10.5px;
+  line-height: 1.32;
+  color: var(--ink);
+  pointer-events: none;
+  transition: left 0.24s ease, top 0.24s ease;
+}
+
+.map-float-bubble .bubble-tail {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff7e2;
+  border-right: 1.8px solid var(--wood-shadow);
+  border-bottom: 1.8px solid var(--wood-shadow);
+  bottom: -4.5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.map-float-bubble.side-right .bubble-tail {
+  bottom: auto;
+  top: 50%;
+  left: -4.5px;
+  transform: translateY(-50%) rotate(135deg);
+}
+
+.map-float-bubble.side-left .bubble-tail {
+  bottom: auto;
+  top: 50%;
+  left: auto;
+  right: -4.5px;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   5. COMPACT CONTENT CARDS (Corner Holly + Bespoke SVG Swallowtail Ribbon)
+   ═══════════════════════════════════════════════════════════════════════ */
+.main-content {
+  padding: 4px 0 10px;
+}
+
+.itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quest-card {
+  padding: 12px 13px 14px;
+  transition: filter 0.2s ease;
+}
+
+.quest-card.is-active {
+  filter:
+    drop-shadow(0 0 6px rgba(249, 214, 118, 0.32))
+    drop-shadow(0 4px 0 rgba(12, 22, 42, 0.56));
+}
+
+/* Delicate Illustrated SVG Holly Sprigs Hugging Wooden Corner Rim */
+.card-holly {
+  position: absolute;
+  top: -10px;
+  z-index: 8;
+  width: 34px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 1.5px 1.5px rgba(74, 37, 17, 0.34));
+}
+
+.card-holly.tl {
+  left: -10px;
+}
+
+.card-holly.tr {
+  right: -10px;
+  transform: scaleX(-1);
+}
+
+/* Bespoke Illustrated Folded Parchment Ribbon Scroll Title */
+.ribbon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.ribbon-svg-box {
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: 96%;
+  filter: drop-shadow(0 2px 2px rgba(74, 37, 17, 0.22));
+}
+
+.ribbon-wing {
+  flex-shrink: 0;
+  width: 24px;
+  height: 40px;
+  margin-top: 2px;
+  display: block;
+}
+
+.ribbon-wing.left {
+  margin-right: -8px;
+}
+
+.ribbon-wing.right {
+  margin-left: -8px;
+}
+
+.ribbon-center {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 15px 6px;
+  border-radius: 4.5px;
+  background: linear-gradient(180deg, #fdf0cf 0%, #f5d69c 56%, #ecbe76 100%);
+  border: 1.8px solid var(--wood-shadow);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 252, 240, 0.88),
+    inset 0 -1.5px 0 rgba(188, 130, 62, 0.42);
+}
+
+.ribbon-star-ico {
+  filter: drop-shadow(0 1px 0 rgba(74, 37, 17, 0.24));
+}
+
+.ribbon-star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ribbon-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* Compact Breathable Card Interior (NO Border-on-Border Clutter!) */
+.card-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.card-section + .card-section {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(107, 58, 26, 0.26);
+}
+
+.sec-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.sec-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sec-bullet {
+  position: relative;
+  padding-left: 11px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.sec-bullet::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: var(--wood-shadow);
+}
+
+.sec-bullet strong {
+  color: var(--berry-deep);
+  font-weight: 700;
+}
+
+.highlight-1800-inline {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: rgba(246, 198, 72, 0.38);
+  color: var(--berry-deep);
+  font-weight: 700;
+}
+
+/* Left-Text (~67%) + Right-Thumbnail (~31%) Split Flex Row */
+.split-media-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 11px;
+}
+
+.split-left {
+  flex: 1 1 66%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.split-right {
+  flex: 0 0 102px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.side-thumb-box {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  border: 2px solid var(--wood-shadow);
+  box-shadow:
+    inset 0 0 0 1.5px var(--wood-hi),
+    0 2px 0 rgba(74, 37, 17, 0.25);
+  background: #fffbf2;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.side-thumb-box svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 2px;
+}
+
+.side-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fcebc4 0%, #ecc57b 100%);
+  border: 1.8px solid var(--wood-shadow);
+  box-shadow: inset 0 1px 0 #fff9e8, 0 2px 0 rgba(74, 37, 17, 0.38);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.side-zoom-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(74, 37, 17, 0.38);
+}
+
+.return-thumbs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.return-thumb-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.return-thumb-caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* Compact Borderless Packing List */
+.pack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 2px;
+}
+
+.pack-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.12s ease;
+}
+
+.pack-row:active {
+  background: rgba(139, 90, 43, 0.12);
+}
+
+.pack-row.checked {
+  color: #4f7b55;
+  text-decoration: line-through;
+}
+
+.pack-check-box {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 3.5px;
+  background: #f5deb0;
+  border: 1.8px solid var(--wood-shadow);
+  box-shadow: inset 1px 1px 0 rgba(107, 58, 26, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pack-row.checked .pack-check-box {
+  background: #8ee099;
+  border-color: var(--pine-deep);
+}
+
+.fortune-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: rgba(139, 90, 43, 0.08);
+}
+
+.fortune-inline-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fortune-inline-left img {
+  width: 22px;
+  height: auto;
+}
+
+/* Equal-Height Left-Aligned Light-Gold Action Buttons */
+.action-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.action-label {
+  position: relative;
+  padding-left: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.action-label::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: var(--wood-shadow);
+}
+
+.btn-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.gold-px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fceac2 0%, #ebc276 100%);
+  border: 1.8px solid var(--wood-shadow);
+  box-shadow:
+    inset 0 1px 0 #fff9e8,
+    0 2px 0 rgba(74, 37, 17, 0.42);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.gold-px-btn:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 rgba(74, 37, 17, 0.42);
+}
+
+.gold-px-btn.primary {
+  background: linear-gradient(180deg, #fad377 0%, #e19f38 100%);
+  color: var(--wood-dark);
+}
+
+.gold-px-btn.copy-btn {
+  padding: 0 8px;
+  background: linear-gradient(180deg, #fae8be 0%, #e6c382 100%);
+}
+
+/* Bottom Centered Plump Warm-Gold 3D Stage Clear Button */
+.card-stamp-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 11px;
+  padding-top: 2px;
+}
+
+.stamp-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 170px;
+  padding: 8px 22px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f2b458 0%, #d98a2c 100%);
+  border: 2px solid var(--wood-dark);
+  box-shadow:
+    inset 0 2px 0 #fde09e,
+    inset 0 -2px 0 #b86c18,
+    0 3px 0 rgba(74, 37, 17, 0.55);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--wood-dark);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.stamp-clear-btn:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 #ffedc0, 0 1px 0 rgba(74, 37, 17, 0.55);
+}
+
+.stamp-clear-btn.done {
+  background: linear-gradient(180deg, #6fd680 0%, #3b964c 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    0 3px 0 rgba(36, 99, 54, 0.65);
+}
+
+/* Footer Starry Night Sky + Flying Santa Sleigh */
+.footer-sleigh-sky {
+  margin-top: 18px;
+  padding: 6px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.footer-sleigh-track {
+  position: relative;
+  width: 100%;
+  height: 46px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer-sleigh-glider,
+.victory-sleigh-glider {
+  position: absolute;
+  top: 4px;
+  left: 102%;
+  height: 38px;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(10, 18, 38, 0.7));
+  animation: santa-sky-glide 10.5s linear infinite;
+}
+
+@keyframes santa-sky-glide {
+  0%   { left: 104%; transform: translate3d(0, 3px, 0); opacity: 0; }
+  6%   { opacity: 1; }
+  50%  { left: 38%;  transform: translate3d(0, -5px, 0); opacity: 1; }
+  92%  { opacity: 1; }
+  100% { left: -165px; transform: translate3d(0, 2px, 0); opacity: 0; }
+}
+
+.footer-sky-caption {
+  font-family: var(--font-game);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  color: rgba(214, 232, 255, 0.65);
+  text-shadow: 0 2px 5px rgba(10, 18, 38, 0.85);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   6. MODALS (Fortune TV + 6/6 Victory Certificate + Lightbox + Toast)
+   ═══════════════════════════════════════════════════════════════════════ */
+.sdv-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  background: rgba(10, 18, 38, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.sdv-modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.victory-sleigh-sky {
+  position: fixed;
+  top: 10vh;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sdv-modal-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 356px;
+  padding: 14px 14px 14px;
+  text-align: center;
+  transform: scale(0.92);
+  transition: transform 0.24s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.sdv-modal-overlay.show .sdv-modal-box {
+  transform: scale(1);
+}
+
+.modal-header-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--berry-deep);
+  margin-bottom: 9px;
+}
+
+.modal-body-text {
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: rgba(139, 90, 43, 0.08);
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--ink);
+  text-align: left;
+  margin-bottom: 13px;
+}
+
+.victory-sub {
+  margin-bottom: 7px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--berry-deep);
+}
+
+.loot-summary-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.loot-summary-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Fullscreen HD Pinch-Zoom Lightbox */
+.lb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(12, 20, 38, 0.95);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.lb-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(10px + var(--safe-top)) 12px 10px;
+  background: #3b1e0e;
+  border-bottom: 2px solid var(--wood-hi);
+  color: var(--parchment-hi);
+}
+
+.lb-title { font-size: 13.5px; font-weight: 700; }
+.lb-meta { font-size: 11px; color: #e2be8a; margin-top: 2px; }
+.lb-tools { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+.lb-btn {
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(249, 228, 183, 0.16);
+  color: var(--parchment-hi);
+  border: 1.5px solid var(--wood-hi);
+  cursor: pointer;
+}
+
+.lb-btn.close { background: var(--berry); border-color: #ffffff; }
+
+.lb-stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.lb-stage.dragging { cursor: grabbing; }
+
+#lb-img {
+  max-width: none;
+  max-height: none;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+  background: #ffffff;
+}
+
+.lb-footer {
+  padding: 8px 12px calc(10px + var(--safe-bottom));
+  background: #3b1e0e;
+  border-top: 2px solid var(--wood-hi);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--parchment);
+}
+
+/* Toast Notification */
+.px-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + var(--safe-bottom));
+  transform: translateX(-50%) translateY(18px);
+  z-index: 9800;
+  max-width: calc(100vw - 26px);
+  padding: 9px 15px;
+  border-radius: 7px;
+  background: var(--parchment-hi);
+  color: var(--ink);
+  font-weight: 700;
+  border: 2.5px solid var(--wood-dark);
+  box-shadow:
+    inset 0 0 0 2px var(--gold-mid),
+    0 5px 0 rgba(12, 22, 42, 0.65);
+  font-size: 12.5px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.px-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
