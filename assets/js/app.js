@@ -89,6 +89,9 @@
           '拱北口岸右转<strong>【下层巴士总站】</strong>乘坐 17 路公交车，至<strong>【新胜街】</strong>下车步行 4 分钟',
           '澳门公交 6 MOP，支付宝搜<strong>【澳门巴士码】</strong>直接刷'
         ],
+        amapButtons: [
+          { label: '导航去大三巴牌坊', name: '大三巴牌坊', lat: 22.1976, lng: 113.5409 }
+        ],
         bus17Diagram: true
       },
       checkin: {
@@ -187,7 +190,10 @@
       lootMsg: '饮用【免费奶茶+小吃】，体力值 +80 瞬间回满！',
       lootShort: '免费奶茶+小吃 体力回满（04 美高梅）',
       traffic: {
-        lines: ['从永利步行几分钟即达']
+        lines: ['从永利步行几分钟即达'],
+        amapButtons: [
+          { label: '导航去澳门美高梅', name: '澳门美高梅', lat: 22.1856, lng: 113.5474 }
+        ]
       },
       checkin: {
         lines: ['<strong>免费福利：</strong>到饮品吧台找工作人员免费领奶茶 + 小吃'],
@@ -217,7 +223,9 @@
       traffic: {
         lines: ['前往路氹区（伦敦人 / 巴黎人 / 威尼斯人）'],
         amapButtons: [
-          { label: '导航去澳门伦敦人', name: '澳门伦敦人', lat: 22.1458, lng: 113.5653 }
+          { label: '导航去澳门伦敦人', name: '澳门伦敦人', lat: 22.1458, lng: 113.5653 },
+          { label: '导航去澳门巴黎人', name: '澳门巴黎人', lat: 22.1436, lng: 113.5625 },
+          { label: '导航去澳门威尼斯人', name: '澳门威尼斯人', lat: 22.1483, lng: 113.5600 }
         ]
       },
       checkin: {
@@ -279,6 +287,9 @@
       dialogue: '满载而归，回松山湖啦！',
       toBorder: '步行到银河酒店，乘坐免费发财车到澳门拱北口岸',
       busReturn: '20:20 澳门拱北口岸上车，直达松山湖万象汇',
+      amapButtons: [
+        { label: '导航去澳门银河酒店', name: '澳门银河酒店', lat: 22.1495, lng: 113.5535 }
+      ],
       extraImages: [
         { src: 'assets/images/bus-return.png', title: '返程大巴班次图（20:20）' },
         { src: 'assets/images/shuttle-timetable.jpg', title: '银河发财车时刻表' }
@@ -983,6 +994,7 @@
             <div class="split-left">
               <div class="sec-heading">${PA.imgTag('icBus', 2, 'ui-ico', 17)}<span>[交通]</span></div>
               <ul class="sec-list">${trafficBullets}</ul>
+              ${amapHtml}
             </div>
             <div class="split-right">
               <div class="side-thumb-box" data-lb-src="${BUS17_DATA_URL}" data-lb-title="01 大三巴牌坊 · 17路公交交通指示图">
@@ -1033,6 +1045,14 @@
   }
 
   function renderReturnCard(st, idx) {
+    const amapHtml = (st.amapButtons && st.amapButtons.length)
+      ? `<div class="action-line"><span class="btn-pair">${st.amapButtons.map(t => `
+          <a class="gold-px-btn" href="${amapMarkerUrl(t)}" target="_blank" rel="noopener noreferrer">
+            ${PA.imgTag('icPin', 2, 'ui-ico', 13)}<span>${t.label}</span>
+          </a>
+        `).join('')}</span></div>`
+      : '';
+
     const thumbs = st.extraImages.map(im => `
       <div class="return-thumb-item">
         <div class="side-thumb-box" data-lb-src="${im.src}" data-lb-title="${im.title}">
@@ -1056,6 +1076,7 @@
             <li class="sec-bullet"><strong>前往口岸：</strong>${st.toBorder}</li>
             <li class="sec-bullet"><strong>返程大巴：</strong>${st.busReturn}</li>
           </ul>
+          ${amapHtml}
           <div class="return-thumbs-row">${thumbs}</div>
         </div>
       </article>
@@ -1428,13 +1449,13 @@
     document.getElementById('map-overview-ico').innerHTML = PA.imgTag('icZoom', 2, 'ui-ico', 12);
     document.getElementById('victory-stardrop-ico').innerHTML = PA.imgTag('icStardrop', 2, 'px-ico', 34);
 
-    // Restored Overview Map Button (🔍 全景 -> Fullscreen Pinch-Zoom Lightbox)
+    // Overview Map Button (🔍 全景 -> Fullscreen Pinch-Zoom HD Annotated Route Overview Map)
     const overviewBtn = document.getElementById('btn-map-overview');
     if (overviewBtn) {
       overviewBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         PA.sfx.click();
-        openLightbox('assets/images/macau-pixel-map.png?v=4', '澳门冬日像素全景地图 · 双指缩放查看建筑细节');
+        openLightbox('assets/images/route-map.jpg?v=2', '澳门一日游全景路线图 · 双指缩放查看详情');
       });
     }
 
